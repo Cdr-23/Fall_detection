@@ -41,8 +41,8 @@ def main():
     cert, key = ensure_cert()
     ips = [n for n in local_names() if n[0].isdigit() and n != "127.0.0.1"]
     for ip in ips:
-        print(f"iPhone:  https://{ip}:{config.SERVER_PORT}/phone")
-    print(f"Console: https://localhost:{config.SERVER_PORT}/console")
+        print(f"iPhone:  https://{ip}:{config.SERVER_PORT}/phone", flush=True)
+    print(f"Console: https://localhost:{config.SERVER_PORT}/console", flush=True)
     uvicorn.run("fallagent.server:app", host="0.0.0.0", port=config.SERVER_PORT,
                 ssl_certfile=cert, ssl_keyfile=key, log_level="warning")
 
