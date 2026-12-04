@@ -10,3 +10,5 @@ project2/.env
 project2/runtime/
 project2/models/
 !project2/data/
+project2/ios/FallCam/FallCam.xcodeproj/xcuserdata/
+project2/ios/FallCam/FallCam.xcodeproj/project.xcworkspace/xcuserdata/
