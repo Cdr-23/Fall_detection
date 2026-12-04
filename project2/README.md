@@ -52,8 +52,10 @@ and the person's answer can be typed. Tests: `pytest project2/tests -q`.
 | Live pipeline vs project 1 (URFD, out-of-fold) | Same falls (26/30 vs 27/30 confirmed) and 8 vs 7 confirmed false alerts with a calibrated body scale; 13 false alerts from a cold start | `p2_stream_parity.md` |
 | Pose on the live path | Identical to project 1 (0 px); 75 images/s on an M1 | `tests/test_stream.py` |
 | Model choice on the M1 (8 GB) | `qwen2.5vl:3b` does not load in Ollama 0.40; `gemma3:4b`: 2.8 GB, ~11.5 s per visual check, ~6.5 s per agent turn | `p2_model_choice.md` |
-| Visual check on replayed confirmed alerts | *running* | `p2_visual.md` |
-| Response classifier, agent, memory, end to end | *to come* | `p2_classifier.md`, `p2_agent.md`, `p2_memory.md`, `p2_e2e.md` |
+| Visual check on the 34 confirmed URFD alerts (27 falls, 7 false alerts) | Safe but not discriminating: on real images it says "fall" to all 34 (0 falls missed, 0 false alerts closed); blurred or skeleton-only images give mostly "uncertain". A person lying down is seen as fallen, so the person's **own answer** is what can close a false alarm | `p2_visual.md` |
+| Whole system, replayed URFD fall, real agent | profile and memory read, question asked, answer heard, guardrail call: ~26 s from alert to call (voice on the Mac, no phone) | console / `incident.py` |
+| Memory with every model loaded (pose, Gemma, Whisper, Kokoro) | 18 % free on the 8 GB M1 | — |
+| Visual check on GMDCSA-24, classifier, agent, memory, end to end | *to come* | `p2_visual.md`, `p2_classifier.md`, `p2_agent.md`, `p2_memory.md`, `p2_e2e.md` |
 
 ## Limits
 
