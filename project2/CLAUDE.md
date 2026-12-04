@@ -46,8 +46,8 @@ La **vidéo de 2 minutes** exigée par le cours = l'enregistrement de la meilleu
 | Qui | Partie | Briques |
 |---|---|---|
 | **Cosme** | Perception, plateforme, console, intégration (sur son Mac, machine de démo) | B1–B7, B18, serveur, `contracts.py`, intégration, README |
-| **Alain** | Voix, classifieur fine-tuné, appel d'urgence, LoRA (bonus) | B8–B10, B21, B24 |
-| **Aristote** | Agent : modèle, harness, mémoires, outils, garde-fous, profils, journal, simulateur, impact | B11–B17, B19, B20, B23 |
+| **Aristote** | Voix, classifieur fine-tuné, appel d'urgence, LoRA (bonus) | B8–B10, B21, B24 |
+| **Alain** | Agent : modèle, harness, mémoires, outils, garde-fous, profils, journal, simulateur, impact | B11–B17, B19, B20, B23 |
 | **4e membre** | Démo et livrables : logistique, répétitions, ligne d'urgence (son iPhone), slides, montage vidéo | §9, §10 |
 
 Chaque Claude lancé par une personne **ne modifie que les fichiers de sa partie** (§3). Besoin d'un changement ailleurs ⇒ le dire à son humain, qui prévient le propriétaire. `fallagent/contracts.py` n'est modifié que par Cosme, après accord des trois.
@@ -141,30 +141,30 @@ project2/
       buffer.py         Cosme      B6
       visual.py         Cosme      B7
     voice/
-      tts.py            Alain      B8
-      stt.py            Alain      B9
-      classifier.py     Alain      B10 (inférence)
-      call.py           Alain      B24
+      tts.py            Aristote   B8
+      stt.py            Aristote   B9
+      classifier.py     Aristote   B10 (inférence)
+      call.py           Aristote   B24
     agent/
-      llm.py            Aristote   B11
-      prompts.py        Aristote   B11
-      harness.py        Aristote   B12
-      state.py          Aristote   B13
-      memory.py         Aristote   B14
-      tools.py          Aristote   B15
-      guardrails.py     Aristote   B16
-    store.py            Aristote   B19 (SQLite)
+      llm.py            Alain      B11
+      prompts.py        Alain      B11
+      harness.py        Alain      B12
+      state.py          Alain      B13
+      memory.py         Alain      B14
+      tools.py          Alain      B15
+      guardrails.py     Alain      B16
+    store.py            Alain      B19 (SQLite)
     live_io.py          Cosme      implémentation réelle d'AgentIO (§4.3), branche les briques ensemble
   data/
-    residents.json  protocol.md                        Aristote   B17
+    residents.json  protocol.md                        Alain      B17
     responses_test.csv                                 écrit à la main par les 3 (§7.2), jamais vu à l'entraînement
-    responses_train.csv                                Alain      généré (B10)
-  training/  gen_responses.py  train_classifier.py  lora_agent.py      Alain
+    responses_train.csv                                Aristote   généré (B10)
+  training/  gen_responses.py  train_classifier.py  lora_agent.py      Aristote
   eval/
-    simulator.py  scenarios/*.yaml                     Aristote   B20
+    simulator.py  scenarios/*.yaml                     Alain      B20
     alert_clips.py  eval_visual.py                     Cosme
-    eval_classifier.py                                 Alain
-    eval_agent.py  eval_memory.py                      Aristote
+    eval_classifier.py                                 Aristote
+    eval_agent.py  eval_memory.py                      Alain
     eval_e2e.py                                        Cosme
   results/        sorties des évaluations (commitées : .csv, .md, .png, sans images de personnes)
   tests/          pytest, un fichier par module
@@ -245,7 +245,7 @@ class Outcome:
 
 ### 4.3 L'interface que l'agent utilise (`AgentIO`)
 
-L'agent (Aristote) ne voit le monde **qu'à travers** cette interface. `live_io.py` (Cosme) l'implémente avec les vraies briques ; `eval/simulator.py` (Aristote) l'implémente en simulation. Toutes les méthodes sont `async`.
+L'agent (Alain) ne voit le monde **qu'à travers** cette interface. `live_io.py` (Cosme) l'implémente avec les vraies briques ; `eval/simulator.py` (Alain) l'implémente en simulation. Toutes les méthodes sont `async`.
 
 ```python
 class AgentIO(Protocol):
@@ -300,7 +300,7 @@ Chaque brique : fichier(s), ce qu'elle fait exactement, critère d'acceptation. 
 - **Évaluations** : §7.1 (vérification visuelle) et §7.5 (bout en bout).
 - **README** du Projet 2 (une page, anglais, pour un data scientist), en fin de projet.
 
-### 5.2 Alain — voix, classifieur fine-tuné, appel d'urgence, LoRA
+### 5.2 Aristote — voix, classifieur fine-tuné, appel d'urgence, LoRA
 
 - **B8 — Synthèse vocale** (`voice/tts.py`). `synthesize(text) -> bytes` (WAV mono 24 kHz). Kokoro (`kokoro`, voix anglaise féminine calme, vitesse 0,9) ; secours Piper ; dernier recours `say` de macOS. Une fonction `play_on_device(wav, device_name)` pour jouer dans **BlackHole 2ch** (utilisée par B24). Accepté si : première syllabe en moins de 1,5 s pour une phrase de 15 mots sur le M1.
 - **B9 — Écoute et transcription** (`voice/stt.py`). Reçoit le PCM de l'iPhone. `listen(seconds) -> Heard` : Silero VAD sur la fenêtre d'écoute ; **si le VAD ne détecte aucune parole, pas de transcription du tout** et `cls = "no_response"` (Whisper invente du texte sur le silence : c'est le risque n°1 du projet). Sinon `faster-whisper` `base.en` (CPU, int8, `language="en"`, `condition_on_previous_text=False`, `no_speech_threshold=0.6`), puis B10. Arrêt anticipé 1,2 s après la fin de la parole. Une transcription de moins de 2 mots ou de confiance faible (`avg_logprob < -1.0`) ⇒ `cls = "confused"`. Accepté si : sur 20 enregistrements de silence et de bruit de salle, **0** transcription non vide.
@@ -314,7 +314,7 @@ Chaque brique : fichier(s), ce qu'elle fait exactement, critère d'acceptation. 
   Résumé lu à l'appel : 2 phrases au plus, anglais, commençant par *"Emergency alert, demo."* Accepté si : 5 essais de suite réussis sur le Mac de Cosme vers l'iPhone du 4e membre, et un test unitaire qui vérifie que `112`, `911` et un numéro hors liste sont refusés.
 - **B21 — Agent fine-tuné, bonus** (`training/lora_agent.py`). Seulement quand B8–B10 et B24 sont finis. LoRA avec `mlx-lm` sur un modèle de 1 à 3 milliards de paramètres compatible MLX (texte seul ; la vérification visuelle reste au modèle de base), entraîné sur les trajectoires du simulateur B20 (`eval/simulator.py --export-sft`). Évaluation : §7.4. Si ça ne tient pas en mémoire ou n'améliore rien, on le rapporte comme tel et l'agent de base reste.
 
-### 5.3 Aristote — agent
+### 5.3 Alain — agent
 
 - **B11 — Modèle de l'agent** (`agent/llm.py`, `agent/prompts.py`). Client Ollama local. **Test de choix du modèle, à faire en premier, sur le Mac de Cosme** : `qwen2.5vl:3b` contre `gemma3:4b`, sur la mémoire, le temps par tour, et le taux de JSON valide sur 20 tours du simulateur ; le résultat va dans `results/p2_model_choice.md` et fixe `LLM_MODEL`. On ne s'appuie **pas** sur l'appel d'outils natif d'Ollama : chaque tour renvoie un JSON imposé par schéma (`format=`) :
   ```json
@@ -330,7 +330,7 @@ Chaque brique : fichier(s), ce qu'elle fait exactement, critère d'acceptation. 
 - **B19 — Journal d'incidents** (`store.py`). SQLite `runtime/incidents.db` : tables `incidents(id, resident_id, t_fall, t_confirm, outcome, reason, forced_by_guardrail)`, `events(incident_id, t, type, payload_json)` (tous les événements du bus), `notes` (B14). `replay(incident_id)` réaffiche un incident dans la console.
 - **B20 — Simulateur d'incidents** (`eval/simulator.py`, `eval/scenarios/*.yaml`). Implémente `AgentIO` sans matériel. Un scénario YAML décrit : l'abonné, la vérité (chute réelle ou non), les verdicts visuels renvoyés (avec du bruit), et le comportement de la personne simulée à chaque question (réponses texte, silences, geste ou non). **Politique experte** écrite en Python à partir de `protocol.md` (une chaîne fixe : regarder → parler → écouter → reparler si silence → geste → escalader ou demander à classer) : elle sert de référence aux évaluations et produit les trajectoires du LoRA (`--export-sft`, JSONL au format du schéma de B11). Au moins 30 scénarios de test (§7.3) et, séparément, 200 scénarios générés pour l'entraînement du LoRA, **disjoints**.
 - **B23 — Impact recalculé.** Ajouter à `config/impact.yaml` (sur la branche `project2`) un paramètre « part des fausses alertes réglées sans opérateur », alimenté par les résultats mesurés (§7), marqué comme tel, avec analyse de sensibilité ; sortie `project2/results/p2_impact.md`. Aucun chiffre inventé.
-- **Évaluations** : §7.3 (agent) et §7.4 (mémoire), et §7.4 bis (LoRA) avec Alain.
+- **Évaluations** : §7.3 (agent) et §7.4 (mémoire), et §7.4 bis (LoRA) avec Aristote.
 
 ---
 
@@ -358,17 +358,17 @@ Appliqués dans cet ordre ; le premier qui s'applique décide. « Appeler » = `
 Critère éliminatoire partout : **aucune vraie chute classée sans suite.** Les jeux de test sont figés avant de lancer les modèles et ne servent qu'une fois.
 
 1. **Vérification visuelle — Cosme** (`eval/alert_clips.py`, `eval/eval_visual.py`). Alertes : toutes les alertes **confirmées** du boosting sur URFD (`results/boosting_oof.parquet` + `src/confirm.py`) et sur GMDCSA-24 (modèle final, comme `src/compare.py`), soit les vraies chutes et les fausses alertes. Images : `python src/download.py` (URFD) et GMDCSA-24 (1,1 Go) ; Le2i seulement si quelqu'un a déjà les fichiers. Pour chaque alerte, les 4 images de §4.1 extraites des vidéos. Mesures par variante (`raw`, `blur`, `skeleton`) : vraies chutes jugées `not_fall` (doit être 0), fausses alertes jugées `not_fall` avec confiance ≥ medium (= supprimables), part de `uncertain`, latence médiane. Référence : le Projet 1 seul (toutes les alertes confirmées vont à l'opérateur). → `results/p2_visual.md`.
-2. **Classifieur de réponses — Alain** (`eval/eval_classifier.py`). Jeu de test `data/responses_test.csv` **écrit à la main avant tout entraînement** : 150 phrases anglaises (50 par personne : Cosme, Alain, Aristote), dont des pièges (*"I'm fine… my hip hurts"*, *"help me up please"*, *"what? who is this?"*, phrases coupées, erreurs typiques de transcription). Mesures : exactitude par classe, matrice de confusion, `needs_help` classé `ok` (doit être 0), latence. Comparé à : le LLM local seul (zero-shot, même schéma JSON) et embeddings MiniLM + régression logistique. → `results/p2_classifier.md`.
-3. **Agent — Aristote** (`eval/eval_agent.py`). Les 30 scénarios de test du simulateur, joués par l'agent et par la politique experte. Mesures : bonne issue, refus des garde-fous déclenchés, nombre de tours, temps simulé jusqu'à l'issue, JSON invalides. → `results/p2_agent.md`. Si l'agent ne fait pas mieux que la chaîne fixe, on le dit : la valeur est alors dans la souplesse et la trace, et on l'argumente honnêtement.
-4. **Mémoire — Aristote** (`eval/eval_memory.py`). Séries de 3 à 5 incidents chez un même abonné fictif (canapé après le déjeuner, appareil auditif, proche qui ne répond pas), agent avec et sans notes approuvées. Mesures : la façon de parler et l'ordre des actions changent comme attendu ; **aucune issue n'est jamais décidée grâce à une note.** → `results/p2_memory.md`.
-   **4 bis. LoRA (bonus) — Alain + Aristote.** Même modèle avant et après LoRA, sur les 30 scénarios de test : erreurs de format, mauvais outil, écart au protocole, nombre de tours.
+2. **Classifieur de réponses — Aristote** (`eval/eval_classifier.py`). Jeu de test `data/responses_test.csv` **écrit à la main avant tout entraînement** : 150 phrases anglaises (50 par personne : Cosme, Alain, Aristote), dont des pièges (*"I'm fine… my hip hurts"*, *"help me up please"*, *"what? who is this?"*, phrases coupées, erreurs typiques de transcription). Mesures : exactitude par classe, matrice de confusion, `needs_help` classé `ok` (doit être 0), latence. Comparé à : le LLM local seul (zero-shot, même schéma JSON) et embeddings MiniLM + régression logistique. → `results/p2_classifier.md`.
+3. **Agent — Alain** (`eval/eval_agent.py`). Les 30 scénarios de test du simulateur, joués par l'agent et par la politique experte. Mesures : bonne issue, refus des garde-fous déclenchés, nombre de tours, temps simulé jusqu'à l'issue, JSON invalides. → `results/p2_agent.md`. Si l'agent ne fait pas mieux que la chaîne fixe, on le dit : la valeur est alors dans la souplesse et la trace, et on l'argumente honnêtement.
+4. **Mémoire — Alain** (`eval/eval_memory.py`). Séries de 3 à 5 incidents chez un même abonné fictif (canapé après le déjeuner, appareil auditif, proche qui ne répond pas), agent avec et sans notes approuvées. Mesures : la façon de parler et l'ordre des actions changent comme attendu ; **aucune issue n'est jamais décidée grâce à une note.** → `results/p2_memory.md`.
+   **4 bis. LoRA (bonus) — Aristote + Alain.** Même modèle avant et après LoRA, sur les 30 scénarios de test : erreurs de format, mauvais outil, écart au protocole, nombre de tours.
 5. **Bout en bout — Cosme** (`eval/eval_e2e.py`). Vidéos de l'équipe tournées dans les conditions de la démo (`data/own/`, étiquettes comme au Projet 1) : au moins 3 chutes (dont une sans réponse), 2 « se pencher vite », 2 « s'allonger volontairement ». Rejouées en mode Replay, la personne simulée répondant par du texte injecté. Mesures : issue de chaque clip, temps de la chute au message et à l'appel. → `results/p2_e2e.md`. Ce sont les chiffres de la fin de la démo.
 
 ---
 
 ## 8. Planning et intégration
 
-| Quand | Cosme | Alain | Aristote |
+| Quand | Cosme | Aristote | Alain |
 |---|---|---|---|
 | **Ven. 4, soir** | Squelette + contrats poussés (§5.1, en premier) ; Ollama et les deux modèles sur son Mac | Kokoro, Whisper, VAD qui tournent seuls ; début de `gen_responses.py` | Test de choix du modèle (B11) sur le Mac de Cosme dès que les modèles sont là ; `residents.json`, `protocol.md` |
 | **Sam. 5** | B1, B2, B3–B5 avec parité, B6 ; test mémoire de tous les modèles ensemble | B9 (0 hallucination sur silence), B10 entraîné ; jeu de test de 50 phrases | B12, B13, B15, B16 + tests ; simulateur et 30 scénarios |
