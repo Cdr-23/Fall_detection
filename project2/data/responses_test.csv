@@ -99,3 +99,53 @@ I don't understand what you want.,confused,ai-assistant
 can you here me is that the doctor,confused,ai-assistant
 my mother will be home soon,confused,ai-assistant
 "the... the thing, the... oh what's it called",confused,ai-assistant
+"yes I can hear you, I'm fine, I was just tying my shoes",ok,cosme-ai
+"no I didn't fall, I'm lying down for a nap on purpose",ok,cosme-ai
+"I'm okay thank you, I dropped my glasses and picked them up",ok,cosme-ai
+"all good here, I was stretching my back on the carpet",ok,cosme-ai
+"no need to call anyone, I'm perfectly fine",ok,cosme-ai
+"I'm alright love, just resting my legs on the sofa",ok,cosme-ai
+"yes yes I'm fine, I knelt down to feed the cat",ok,cosme-ai
+"I didn't fall, I was doing my physio exercises on the mat",ok,cosme-ai
+"everything's fine, I was looking under the bed for my slipper",ok,cosme-ai
+"I'm good, I sat on the floor to play with my grandson",ok,cosme-ai
+"nope I'm okay, no pain, I just wanted to lie down for a minute",ok,cosme-ai
+"I'm fine I'm fine, please don't send anybody",ok,cosme-ai
+"yeah I hear you, nothing happened, I'm totally okay",ok,cosme-ai
+"I'm all right, I bent down to plug in the heater",ok,cosme-ai
+"no fall, I'm just watching tv lying on the couch, I feel well",ok,cosme-ai
+"I'm okay, I was cleaning the floor on my knees",ok,cosme-ai
+"thank you dear but I'm fine, I'm getting up now on my own",ok,cosme-ai
+I fell and I can't get up,needs_help,cosme-ai
+I'm fine I think but my wrist hurts a lot,needs_help,cosme-ai
+"please call my daughter, I hit my head",needs_help,cosme-ai
+help me please,needs_help,cosme-ai
+"I slipped in the bathroom, my leg won't move",needs_help,cosme-ai
+"I feel very dizzy, I can't stand up",needs_help,cosme-ai
+I'm okay... I'm okay... no actually I can't move my hip,needs_help,cosme-ai
+"could you send someone, I'm stuck on the floor",needs_help,cosme-ai
+I'm bleeding a little from my forehead,needs_help,cosme-ai
+"I can't breathe properly, my chest is tight",needs_help,cosme-ai
+"yes I fell but don't worry, I just need someone to help me up",needs_help,cosme-ai
+"my back, oh my back, it hurts",needs_help,cosme-ai
+I tripped on the rug and my knee is swollen,needs_help,cosme-ai
+I don't think I can get up by myself,needs_help,cosme-ai
+"I'm cold and I've been here a while, please come",needs_help,cosme-ai
+"help, help",needs_help,cosme-ai
+"I'm fine, just a bit shaky and I can't feel my arm",needs_help,cosme-ai
+what? who's there?,confused,cosme-ai
+uh which one is it the blue or the red,confused,cosme-ai
+my son said he would bring the bread,confused,cosme-ai
+where am I,confused,cosme-ai
+the bus is late again,confused,cosme-ai
+hmm,confused,cosme-ai
+I'm... the... where are my,confused,cosme-ai
+can you repeat that I didn't hear,confused,cosme-ai
+who is speaking please,confused,cosme-ai
+fine fine the garden needs water,confused,cosme-ai
+no,confused,cosme-ai
+what time is it,confused,cosme-ai
+I don't know what you mean,confused,cosme-ai
+mother? mother is that you,confused,cosme-ai
+it's raining in the kitchen,confused,cosme-ai
+sorry what did you say about the fall,confused,cosme-ai
