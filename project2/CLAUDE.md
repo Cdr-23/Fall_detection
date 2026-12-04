@@ -45,7 +45,7 @@ Une personne âgée vit seule. Un iPhone posé dans la pièce la filme. Le Mac, 
 
 ### 0.2 La démo finale (en classe, ~1 min 30, en direct)
 
-Matériel : Mac de Cosme (M1, 8 Go) branché au projecteur ; iPhone sur pied (caméra + haut-parleur + micro) ; tapis de sol ; iPhone du 4e membre = ligne d'urgence. Réseau : **partage de connexion de l'iPhone**, jamais le Wi-Fi de la salle.
+Matériel : Mac d'Aristote (§8 bis) branché au projecteur ; iPhone sur pied (caméra + haut-parleur + micro) ; tapis de sol ; iPhone du 4e membre = ligne d'urgence. Réseau : **partage de connexion de l'iPhone**, jamais le Wi-Fi de la salle.
 
 | Temps | Ce qui se passe |
 |---|---|
@@ -102,7 +102,7 @@ Chaque Claude lancé par une personne **ne modifie que les fichiers de sa partie
 
 ## 2. Matériel et installation
 
-**Machine de démo et d'intégration : le Mac de Cosme, Apple M1, 8 Go, macOS 26.** Tout doit tenir sur cette machine. Chacun développe sur sa machine, mais **tout ce qui ne tourne que sur Mac** (Messages, FaceTime, BlackHole, `say`) est testé sur le Mac de Cosme.
+**Machine d'intégration : le Mac de Cosme, Apple M1, 8 Go, macOS 26. Machine de démo : le Mac d'Aristote (§8 bis).** Tout doit tenir sur cette machine. Chacun développe sur sa machine, mais **tout ce qui ne tourne que sur Mac** (Messages, FaceTime, BlackHole, `say`) est testé sur le Mac de Cosme.
 
 ```bash
 git fetch && git checkout project2 && git checkout -b p2-<nom>
@@ -398,6 +398,24 @@ Les 150 phrases du jeu de test (§7.2) sont écrites par les trois **samedi midi
 **Intégration :** chaque brique arrive avec ses tests et des faux pour ses dépendances. La première intégration complète a lieu **dimanche midi** sur le Mac de Cosme ; ensuite, toute fusion dans `project2` est vérifiée par une démo de bout en bout rapide (une chute en Replay → appel).
 
 ---
+
+## 8 bis. Machine de démo : le Mac d'Aristote (décidé le 4/12)
+
+La démo tourne sur l'ordinateur d'**Aristote**, plus puissant que le Mac de Cosme. Tout ce qui précède reste valable ; « le Mac de démo » désigne désormais le sien. **Il doit être un Mac** (FaceTime, Messages, BlackHole, `say` et AppleScript n'existent que sur macOS) ; avec puce Apple de préférence. On garde **`gemma3:4b`** même si la machine permet plus gros : tous les résultats ont été mesurés avec lui.
+
+**Mise en route (une fois, ~1 h, à faire au plus tard dimanche) :**
+1. **Code :** `git fetch && git checkout project2 && git pull`. Python 3.12 : `python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt -r project2/requirements.txt`.
+2. **Outils :** `brew install ollama mkcert ffmpeg && brew install --cask blackhole-2ch` (mot de passe administrateur ; redémarrer si BlackHole n'apparaît pas dans les réglages audio). Puis `ollama serve &` et `ollama pull gemma3:4b`.
+3. **Ce qui n'est pas dans git :**
+   - le classifieur entraîné (`project2/models/response_cls/`) : le réentraîner sur sa machine avec `training/train_classifier.py` ;
+   - les poids YOLO, Kokoro, Whisper et le modèle spaCy : ils se téléchargent seuls au premier Warm-up (prévoir du réseau) ;
+   - les vidéos du plan B : `python src/download.py` (URFD) et les vidéos de l'équipe dans `data/own/` (AirDrop, jamais dans git).
+4. **`project2/.env`** (copie de `.env.example`) : `EMERGENCY_DEMO_NUMBERS` = numéro du 4e membre, `LLM_MODEL=gemma3:4b`, `RESIDENT_ID=margaret`. Ajouter `CALL_DRY_RUN=1` pendant les essais, et le retirer pour la démo.
+5. **Appel :** FaceTime et Messages connectés à son identifiant Apple. FaceTime → Réglages → Micro = **BlackHole 2ch**. Réglages Système → Confidentialité → Accessibilité : autoriser le Terminal (pour le clic automatique). **5 appels de test réussis** vers l'iPhone du 4e membre.
+6. **Certificat :** `cd project2 && ../.venv/bin/python -m fallagent` crée un certificat pour **sa** machine. Envoyer par AirDrop le fichier `rootCA.pem` de **son** dossier `mkcert -CAROOT` vers l'iPhone caméra, l'installer (Réglages → Général → VPN et gestion de l'appareil), puis activer la confiance totale (Réglages → Général → Informations → Réglages des certificats). Le certificat du Mac de Cosme ne sert plus.
+7. **Vérification :** `pytest project2/tests -q` passe. Puis, dans la console (`https://localhost:8443/console`) : **Warm-up** → **Replay** de `data/raw/fall-01-cam0.mp4` avec une réponse tapée → la fiche s'affiche et l'iPhone du 4e membre sonne.
+
+**Le jour J :** l'iPhone caméra active le **partage de connexion** ; le Mac d'Aristote s'y connecte ; on relance `python -m fallagent`, qui affiche la nouvelle adresse `https://<ip>:8443/phone` et refait le certificat si l'adresse a changé. L'iPhone ouvre cette adresse et appuie sur Start. Ensuite : **Warm-up**, le présentateur reste debout 5 s, **Calibrate**, puis **Reset**. Les mesures de vitesse de `results/p2_model_choice.md` viennent du M1 de Cosme ; les refaire sur la machine d'Aristote pendant la répétition (temps de la vérification visuelle et d'un tour d'agent).
 
 ## 9. Démo : déroulé, rôles, checklist
 
