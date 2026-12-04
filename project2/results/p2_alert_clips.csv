@@ -33,65 +33,65 @@ urfd:fall-27:2.97,urfd,fall-27,1.8,2.966666666666667,fall,/Users/Cosme/Code/Fall
 urfd:fall-28:2.13,urfd,fall-28,0.9666666666666667,2.1333333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/fall-28-cam0.mp4,right
 urfd:fall-29:2.80,urfd,fall-29,1.8,2.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/fall-29-cam0.mp4,right
 urfd:fall-30:2.13,urfd,fall-30,0.9666666666666667,2.1333333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/fall-30-cam0.mp4,right
-gmdcsa24:gmdcsa-s1-adl-16:1.63,gmdcsa24,gmdcsa-s1-adl-16,0.9666666666666667,1.6333333333333333,false_alert,,full
-gmdcsa24:gmdcsa-s1-fall-01:4.30,gmdcsa24,gmdcsa-s1-fall-01,3.6333333333333333,4.3,fall,,full
-gmdcsa24:gmdcsa-s1-fall-02:3.30,gmdcsa24,gmdcsa-s1-fall-02,2.1333333333333333,3.3,fall,,full
-gmdcsa24:gmdcsa-s1-fall-03:3.47,gmdcsa24,gmdcsa-s1-fall-03,2.466666666666667,3.466666666666667,fall,,full
-gmdcsa24:gmdcsa-s1-fall-04:3.47,gmdcsa24,gmdcsa-s1-fall-04,2.466666666666667,3.466666666666667,fall,,full
-gmdcsa24:gmdcsa-s1-fall-05:2.97,gmdcsa24,gmdcsa-s1-fall-05,2.1333333333333333,2.966666666666667,fall,,full
-gmdcsa24:gmdcsa-s1-fall-06:3.47,gmdcsa24,gmdcsa-s1-fall-06,2.6333333333333333,3.466666666666667,fall,,full
-gmdcsa24:gmdcsa-s1-fall-07:2.30,gmdcsa24,gmdcsa-s1-fall-07,1.4666666666666666,2.3,fall,,full
-gmdcsa24:gmdcsa-s1-fall-08:2.13,gmdcsa24,gmdcsa-s1-fall-08,1.1333333333333333,2.1333333333333333,fall,,full
-gmdcsa24:gmdcsa-s1-fall-09:1.97,gmdcsa24,gmdcsa-s1-fall-09,1.1333333333333333,1.9666666666666666,fall,,full
-gmdcsa24:gmdcsa-s1-fall-12:3.30,gmdcsa24,gmdcsa-s1-fall-12,1.9666666666666666,3.3,fall,,full
-gmdcsa24:gmdcsa-s1-fall-15:2.80,gmdcsa24,gmdcsa-s1-fall-15,1.4666666666666666,2.8,fall,,full
-gmdcsa24:gmdcsa-s1-fall-16:3.97,gmdcsa24,gmdcsa-s1-fall-16,3.1333333333333333,3.966666666666667,fall,,full
-gmdcsa24:gmdcsa-s2-adl-08:2.47,gmdcsa24,gmdcsa-s2-adl-08,0.9666666666666667,2.466666666666667,false_alert,,full
-gmdcsa24:gmdcsa-s2-adl-08:7.80,gmdcsa24,gmdcsa-s2-adl-08,6.633333333333334,7.8,false_alert,,full
-gmdcsa24:gmdcsa-s2-adl-13:2.63,gmdcsa24,gmdcsa-s2-adl-13,1.1333333333333333,2.6333333333333333,false_alert,,full
-gmdcsa24:gmdcsa-s2-adl-19:2.97,gmdcsa24,gmdcsa-s2-adl-19,1.1333333333333333,2.966666666666667,false_alert,,full
-gmdcsa24:gmdcsa-s2-adl-20:5.30,gmdcsa24,gmdcsa-s2-adl-20,3.966666666666667,5.3,false_alert,,full
-gmdcsa24:gmdcsa-s2-fall-01:3.13,gmdcsa24,gmdcsa-s2-fall-01,1.4666666666666666,3.1333333333333333,fall,,full
-gmdcsa24:gmdcsa-s2-fall-02:4.13,gmdcsa24,gmdcsa-s2-fall-02,2.8,4.133333333333334,fall,,full
-gmdcsa24:gmdcsa-s2-fall-04:4.80,gmdcsa24,gmdcsa-s2-fall-04,3.466666666666667,4.8,fall,,full
-gmdcsa24:gmdcsa-s2-fall-05:2.47,gmdcsa24,gmdcsa-s2-fall-05,1.4666666666666666,2.466666666666667,fall,,full
-gmdcsa24:gmdcsa-s2-fall-06:3.80,gmdcsa24,gmdcsa-s2-fall-06,2.6333333333333333,3.8,fall,,full
-gmdcsa24:gmdcsa-s2-fall-09:4.47,gmdcsa24,gmdcsa-s2-fall-09,2.1333333333333333,4.466666666666667,fall,,full
-gmdcsa24:gmdcsa-s2-fall-10:3.30,gmdcsa24,gmdcsa-s2-fall-10,1.6333333333333333,3.3,fall,,full
-gmdcsa24:gmdcsa-s2-fall-12:9.47,gmdcsa24,gmdcsa-s2-fall-12,7.3,9.466666666666667,fall,,full
-gmdcsa24:gmdcsa-s2-fall-13:4.13,gmdcsa24,gmdcsa-s2-fall-13,2.8,4.133333333333334,fall,,full
-gmdcsa24:gmdcsa-s2-fall-14:8.63,gmdcsa24,gmdcsa-s2-fall-14,8.133333333333333,8.633333333333333,other,,full
-gmdcsa24:gmdcsa-s2-fall-15:9.13,gmdcsa24,gmdcsa-s2-fall-15,7.966666666666667,9.133333333333333,fall,,full
-gmdcsa24:gmdcsa-s2-fall-16:2.30,gmdcsa24,gmdcsa-s2-fall-16,1.1333333333333333,2.3,fall,,full
-gmdcsa24:gmdcsa-s2-fall-17:3.80,gmdcsa24,gmdcsa-s2-fall-17,2.6333333333333333,3.8,fall,,full
-gmdcsa24:gmdcsa-s2-fall-19:9.80,gmdcsa24,gmdcsa-s2-fall-19,8.466666666666667,9.8,fall,,full
-gmdcsa24:gmdcsa-s2-fall-20:9.30,gmdcsa24,gmdcsa-s2-fall-20,8.3,9.3,fall,,full
-gmdcsa24:gmdcsa-s2-fall-21:7.30,gmdcsa24,gmdcsa-s2-fall-21,6.3,7.3,fall,,full
-gmdcsa24:gmdcsa-s2-fall-22:2.63,gmdcsa24,gmdcsa-s2-fall-22,1.6333333333333333,2.6333333333333333,fall,,full
-gmdcsa24:gmdcsa-s2-fall-23:4.80,gmdcsa24,gmdcsa-s2-fall-23,4.133333333333334,4.8,fall,,full
-gmdcsa24:gmdcsa-s2-fall-25:4.13,gmdcsa24,gmdcsa-s2-fall-25,3.1333333333333333,4.133333333333334,fall,,full
-gmdcsa24:gmdcsa-s3-adl-06:4.97,gmdcsa24,gmdcsa-s3-adl-06,3.966666666666667,4.966666666666667,false_alert,,full
-gmdcsa24:gmdcsa-s3-fall-02:4.13,gmdcsa24,gmdcsa-s3-fall-02,3.466666666666667,4.133333333333334,fall,,full
-gmdcsa24:gmdcsa-s3-fall-03:2.63,gmdcsa24,gmdcsa-s3-fall-03,1.4666666666666666,2.6333333333333333,fall,,full
-gmdcsa24:gmdcsa-s3-fall-05:4.13,gmdcsa24,gmdcsa-s3-fall-05,3.466666666666667,4.133333333333334,fall,,full
-gmdcsa24:gmdcsa-s3-fall-06:3.80,gmdcsa24,gmdcsa-s3-fall-06,3.3,3.8,fall,,full
-gmdcsa24:gmdcsa-s3-fall-07:2.30,gmdcsa24,gmdcsa-s3-fall-07,1.4666666666666666,2.3,fall,,full
-gmdcsa24:gmdcsa-s3-fall-14:9.63,gmdcsa24,gmdcsa-s3-fall-14,8.3,9.633333333333333,fall,,full
-gmdcsa24:gmdcsa-s3-fall-15:4.63,gmdcsa24,gmdcsa-s3-fall-15,4.133333333333334,4.633333333333334,fall,,full
-gmdcsa24:gmdcsa-s3-fall-17:3.47,gmdcsa24,gmdcsa-s3-fall-17,1.4666666666666666,3.466666666666667,fall,,full
-gmdcsa24:gmdcsa-s3-fall-18:6.63,gmdcsa24,gmdcsa-s3-fall-18,4.466666666666667,6.633333333333334,fall,,full
-gmdcsa24:gmdcsa-s3-fall-19:3.13,gmdcsa24,gmdcsa-s3-fall-19,2.3,3.1333333333333333,fall,,full
-gmdcsa24:gmdcsa-s3-fall-20:3.30,gmdcsa24,gmdcsa-s3-fall-20,2.8,3.3,fall,,full
-gmdcsa24:gmdcsa-s3-fall-21:6.80,gmdcsa24,gmdcsa-s3-fall-21,6.3,6.8,fall,,full
-gmdcsa24:gmdcsa-s4-adl-06:2.30,gmdcsa24,gmdcsa-s4-adl-06,1.4666666666666666,2.3,false_alert,,full
-gmdcsa24:gmdcsa-s4-adl-16:3.47,gmdcsa24,gmdcsa-s4-adl-16,1.9666666666666666,3.466666666666667,false_alert,,full
-gmdcsa24:gmdcsa-s4-fall-01:2.97,gmdcsa24,gmdcsa-s4-fall-01,1.1333333333333333,2.966666666666667,fall,,full
-gmdcsa24:gmdcsa-s4-fall-05:3.63,gmdcsa24,gmdcsa-s4-fall-05,2.966666666666667,3.6333333333333333,fall,,full
-gmdcsa24:gmdcsa-s4-fall-06:1.80,gmdcsa24,gmdcsa-s4-fall-06,1.3,1.8,fall,,full
-gmdcsa24:gmdcsa-s4-fall-07:2.97,gmdcsa24,gmdcsa-s4-fall-07,2.466666666666667,2.966666666666667,fall,,full
-gmdcsa24:gmdcsa-s4-fall-08:3.13,gmdcsa24,gmdcsa-s4-fall-08,2.466666666666667,3.1333333333333333,fall,,full
-gmdcsa24:gmdcsa-s4-fall-11:2.30,gmdcsa24,gmdcsa-s4-fall-11,1.4666666666666666,2.3,fall,,full
-gmdcsa24:gmdcsa-s4-fall-13:1.47,gmdcsa24,gmdcsa-s4-fall-13,0.9666666666666667,1.4666666666666666,fall,,full
-gmdcsa24:gmdcsa-s4-fall-14:1.80,gmdcsa24,gmdcsa-s4-fall-14,0.9666666666666667,1.8,fall,,full
-gmdcsa24:gmdcsa-s4-fall-16:4.13,gmdcsa24,gmdcsa-s4-fall-16,3.6333333333333333,4.133333333333334,fall,,full
-gmdcsa24:gmdcsa-s4-fall-17:3.80,gmdcsa24,gmdcsa-s4-fall-17,2.8,3.8,fall,,full
+gmdcsa24:gmdcsa-s1-adl-16:1.63,gmdcsa24,gmdcsa-s1-adl-16,0.9666666666666667,1.6333333333333333,false_alert,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/ADL/16.mp4,full
+gmdcsa24:gmdcsa-s1-fall-01:4.30,gmdcsa24,gmdcsa-s1-fall-01,3.6333333333333333,4.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/01.mp4,full
+gmdcsa24:gmdcsa-s1-fall-02:3.30,gmdcsa24,gmdcsa-s1-fall-02,2.1333333333333333,3.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/02.mp4,full
+gmdcsa24:gmdcsa-s1-fall-03:3.47,gmdcsa24,gmdcsa-s1-fall-03,2.466666666666667,3.466666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/03.mp4,full
+gmdcsa24:gmdcsa-s1-fall-04:3.47,gmdcsa24,gmdcsa-s1-fall-04,2.466666666666667,3.466666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/04.mp4,full
+gmdcsa24:gmdcsa-s1-fall-05:2.97,gmdcsa24,gmdcsa-s1-fall-05,2.1333333333333333,2.966666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/05.mp4,full
+gmdcsa24:gmdcsa-s1-fall-06:3.47,gmdcsa24,gmdcsa-s1-fall-06,2.6333333333333333,3.466666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/06.mp4,full
+gmdcsa24:gmdcsa-s1-fall-07:2.30,gmdcsa24,gmdcsa-s1-fall-07,1.4666666666666666,2.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/07.mp4,full
+gmdcsa24:gmdcsa-s1-fall-08:2.13,gmdcsa24,gmdcsa-s1-fall-08,1.1333333333333333,2.1333333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/08.mp4,full
+gmdcsa24:gmdcsa-s1-fall-09:1.97,gmdcsa24,gmdcsa-s1-fall-09,1.1333333333333333,1.9666666666666666,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/09.mp4,full
+gmdcsa24:gmdcsa-s1-fall-12:3.30,gmdcsa24,gmdcsa-s1-fall-12,1.9666666666666666,3.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/12.mp4,full
+gmdcsa24:gmdcsa-s1-fall-15:2.80,gmdcsa24,gmdcsa-s1-fall-15,1.4666666666666666,2.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/15.mp4,full
+gmdcsa24:gmdcsa-s1-fall-16:3.97,gmdcsa24,gmdcsa-s1-fall-16,3.1333333333333333,3.966666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 1/Fall/16.mp4,full
+gmdcsa24:gmdcsa-s2-adl-08:2.47,gmdcsa24,gmdcsa-s2-adl-08,0.9666666666666667,2.466666666666667,false_alert,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/ADL/08.mp4,full
+gmdcsa24:gmdcsa-s2-adl-08:7.80,gmdcsa24,gmdcsa-s2-adl-08,6.633333333333334,7.8,false_alert,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/ADL/08.mp4,full
+gmdcsa24:gmdcsa-s2-adl-13:2.63,gmdcsa24,gmdcsa-s2-adl-13,1.1333333333333333,2.6333333333333333,false_alert,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/ADL/13.mp4,full
+gmdcsa24:gmdcsa-s2-adl-19:2.97,gmdcsa24,gmdcsa-s2-adl-19,1.1333333333333333,2.966666666666667,false_alert,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/ADL/19.mp4,full
+gmdcsa24:gmdcsa-s2-adl-20:5.30,gmdcsa24,gmdcsa-s2-adl-20,3.966666666666667,5.3,false_alert,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/ADL/20.mp4,full
+gmdcsa24:gmdcsa-s2-fall-01:3.13,gmdcsa24,gmdcsa-s2-fall-01,1.4666666666666666,3.1333333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/01.mp4,full
+gmdcsa24:gmdcsa-s2-fall-02:4.13,gmdcsa24,gmdcsa-s2-fall-02,2.8,4.133333333333334,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/02.mp4,full
+gmdcsa24:gmdcsa-s2-fall-04:4.80,gmdcsa24,gmdcsa-s2-fall-04,3.466666666666667,4.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/04.mp4,full
+gmdcsa24:gmdcsa-s2-fall-05:2.47,gmdcsa24,gmdcsa-s2-fall-05,1.4666666666666666,2.466666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/05.mp4,full
+gmdcsa24:gmdcsa-s2-fall-06:3.80,gmdcsa24,gmdcsa-s2-fall-06,2.6333333333333333,3.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/06.mp4,full
+gmdcsa24:gmdcsa-s2-fall-09:4.47,gmdcsa24,gmdcsa-s2-fall-09,2.1333333333333333,4.466666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/09.mp4,full
+gmdcsa24:gmdcsa-s2-fall-10:3.30,gmdcsa24,gmdcsa-s2-fall-10,1.6333333333333333,3.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/10.mp4,full
+gmdcsa24:gmdcsa-s2-fall-12:9.47,gmdcsa24,gmdcsa-s2-fall-12,7.3,9.466666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/12.mp4,full
+gmdcsa24:gmdcsa-s2-fall-13:4.13,gmdcsa24,gmdcsa-s2-fall-13,2.8,4.133333333333334,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/13.mp4,full
+gmdcsa24:gmdcsa-s2-fall-14:8.63,gmdcsa24,gmdcsa-s2-fall-14,8.133333333333333,8.633333333333333,other,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/14.mp4,full
+gmdcsa24:gmdcsa-s2-fall-15:9.13,gmdcsa24,gmdcsa-s2-fall-15,7.966666666666667,9.133333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/15.mp4,full
+gmdcsa24:gmdcsa-s2-fall-16:2.30,gmdcsa24,gmdcsa-s2-fall-16,1.1333333333333333,2.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/16.mp4,full
+gmdcsa24:gmdcsa-s2-fall-17:3.80,gmdcsa24,gmdcsa-s2-fall-17,2.6333333333333333,3.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/17.mp4,full
+gmdcsa24:gmdcsa-s2-fall-19:9.80,gmdcsa24,gmdcsa-s2-fall-19,8.466666666666667,9.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/19.mp4,full
+gmdcsa24:gmdcsa-s2-fall-20:9.30,gmdcsa24,gmdcsa-s2-fall-20,8.3,9.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/20.mp4,full
+gmdcsa24:gmdcsa-s2-fall-21:7.30,gmdcsa24,gmdcsa-s2-fall-21,6.3,7.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/21.mp4,full
+gmdcsa24:gmdcsa-s2-fall-22:2.63,gmdcsa24,gmdcsa-s2-fall-22,1.6333333333333333,2.6333333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/22.mp4,full
+gmdcsa24:gmdcsa-s2-fall-23:4.80,gmdcsa24,gmdcsa-s2-fall-23,4.133333333333334,4.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/23.mp4,full
+gmdcsa24:gmdcsa-s2-fall-25:4.13,gmdcsa24,gmdcsa-s2-fall-25,3.1333333333333333,4.133333333333334,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 2/Fall/25.mp4,full
+gmdcsa24:gmdcsa-s3-adl-06:4.97,gmdcsa24,gmdcsa-s3-adl-06,3.966666666666667,4.966666666666667,false_alert,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/ADL/06.mp4,full
+gmdcsa24:gmdcsa-s3-fall-02:4.13,gmdcsa24,gmdcsa-s3-fall-02,3.466666666666667,4.133333333333334,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/02.mp4,full
+gmdcsa24:gmdcsa-s3-fall-03:2.63,gmdcsa24,gmdcsa-s3-fall-03,1.4666666666666666,2.6333333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/03.mp4,full
+gmdcsa24:gmdcsa-s3-fall-05:4.13,gmdcsa24,gmdcsa-s3-fall-05,3.466666666666667,4.133333333333334,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/05.mp4,full
+gmdcsa24:gmdcsa-s3-fall-06:3.80,gmdcsa24,gmdcsa-s3-fall-06,3.3,3.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/06.mp4,full
+gmdcsa24:gmdcsa-s3-fall-07:2.30,gmdcsa24,gmdcsa-s3-fall-07,1.4666666666666666,2.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/07.mp4,full
+gmdcsa24:gmdcsa-s3-fall-14:9.63,gmdcsa24,gmdcsa-s3-fall-14,8.3,9.633333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/14.mp4,full
+gmdcsa24:gmdcsa-s3-fall-15:4.63,gmdcsa24,gmdcsa-s3-fall-15,4.133333333333334,4.633333333333334,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/15.mp4,full
+gmdcsa24:gmdcsa-s3-fall-17:3.47,gmdcsa24,gmdcsa-s3-fall-17,1.4666666666666666,3.466666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/17.mp4,full
+gmdcsa24:gmdcsa-s3-fall-18:6.63,gmdcsa24,gmdcsa-s3-fall-18,4.466666666666667,6.633333333333334,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/18.mp4,full
+gmdcsa24:gmdcsa-s3-fall-19:3.13,gmdcsa24,gmdcsa-s3-fall-19,2.3,3.1333333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/19.mp4,full
+gmdcsa24:gmdcsa-s3-fall-20:3.30,gmdcsa24,gmdcsa-s3-fall-20,2.8,3.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/20.mp4,full
+gmdcsa24:gmdcsa-s3-fall-21:6.80,gmdcsa24,gmdcsa-s3-fall-21,6.3,6.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 3/Fall/21.mp4,full
+gmdcsa24:gmdcsa-s4-adl-06:2.30,gmdcsa24,gmdcsa-s4-adl-06,1.4666666666666666,2.3,false_alert,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/ADL/06.mp4,full
+gmdcsa24:gmdcsa-s4-adl-16:3.47,gmdcsa24,gmdcsa-s4-adl-16,1.9666666666666666,3.466666666666667,false_alert,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/ADL/16.mp4,full
+gmdcsa24:gmdcsa-s4-fall-01:2.97,gmdcsa24,gmdcsa-s4-fall-01,1.1333333333333333,2.966666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/01.mp4,full
+gmdcsa24:gmdcsa-s4-fall-05:3.63,gmdcsa24,gmdcsa-s4-fall-05,2.966666666666667,3.6333333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/05.mp4,full
+gmdcsa24:gmdcsa-s4-fall-06:1.80,gmdcsa24,gmdcsa-s4-fall-06,1.3,1.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/06.mp4,full
+gmdcsa24:gmdcsa-s4-fall-07:2.97,gmdcsa24,gmdcsa-s4-fall-07,2.466666666666667,2.966666666666667,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/07.mp4,full
+gmdcsa24:gmdcsa-s4-fall-08:3.13,gmdcsa24,gmdcsa-s4-fall-08,2.466666666666667,3.1333333333333333,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/08.mp4,full
+gmdcsa24:gmdcsa-s4-fall-11:2.30,gmdcsa24,gmdcsa-s4-fall-11,1.4666666666666666,2.3,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/11.mp4,full
+gmdcsa24:gmdcsa-s4-fall-13:1.47,gmdcsa24,gmdcsa-s4-fall-13,0.9666666666666667,1.4666666666666666,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/13.mp4,full
+gmdcsa24:gmdcsa-s4-fall-14:1.80,gmdcsa24,gmdcsa-s4-fall-14,0.9666666666666667,1.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/14.mp4,full
+gmdcsa24:gmdcsa-s4-fall-16:4.13,gmdcsa24,gmdcsa-s4-fall-16,3.6333333333333333,4.133333333333334,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/16.mp4,full
+gmdcsa24:gmdcsa-s4-fall-17:3.80,gmdcsa24,gmdcsa-s4-fall-17,2.8,3.8,fall,/Users/Cosme/Code/Fall_detection/data/raw/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-5abac76/Subject 4/Fall/17.mp4,full
