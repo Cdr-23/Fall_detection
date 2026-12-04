@@ -144,7 +144,18 @@
       if (['placed', 'sent', 'ringing', 'connected'].includes(e.status) && !stopWall) stopWall = Date.now() / 1000;
       line(`📞 ${e.channel === 'message' ? 'Message' : 'Calling the emergency line (DEMO)'}: ${e.status}`, 'alert');
       card.title = 'Emergency line called'; showCard(); },
-    note: e => line(`Memory note (${e.status}): ${e.text}`),
+    note: e => {
+      line(`Memory note (${e.status}): ${e.text}`, e.status === 'approved' ? 'ok' : '');
+      if (e.status !== 'pending' || e.note_id == null) return;
+      const d = document.createElement('div'); d.className = 'l';
+      for (const a of ['approve', 'reject']) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = a === 'approve' ? 'Approve note' : 'Reject note';
+        b.style.marginRight = '8px';
+        b.onclick = async () => { await fetch(`/api/notes/${e.note_id}/${a}`, { method: 'POST' }); d.remove(); };
+        d.append(b);
+      }
+      $('log').append(d); $('log').scrollTop = 1e9;
+    },
     outcome: e => { if (!stopWall) stopWall = Date.now() / 1000;
       const txt = e.kind === 'emergency_called' ? 'Emergency line called' : 'Closed — two independent proofs (image + voice)';
       card.outcome = `${txt}. ${e.reason}`; line(txt, e.kind === 'emergency_called' ? 'alert final' : 'ok final', e.reason);
