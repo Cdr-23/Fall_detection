@@ -81,6 +81,22 @@ def forced_call(state: IncidentState, health: Health, now: float,
     return None
 
 
+def key_facts(state: IncidentState) -> str:
+    """Three lines put first in every LLM turn: latest image check, latest answer, close allowed or not."""
+    v, h = state.last_visual(), state.last_heard()
+    img = f"{v.verdict} ({v.confidence} confidence): {v.reason}" if v else "not available yet"
+    if h is None:
+        ans = "no answer yet"
+    elif h.speech:
+        ans = f'{h.cls}: "{h.transcript[:100]}"'
+    else:
+        ans = "silence (no_response)"
+    ok, missing = check_close(state)
+    close = "yes" if ok else "no (" + "; ".join(missing) + ")"
+    return (f"- Latest image check: {img}\n- Latest answer: {ans}\n"
+            f"- Closing allowed by the safety rules: {close}")
+
+
 def build_summary(state: IncidentState, now: float) -> str:
     """At most 2 sentences, English, starting with 'Emergency alert, demo.' (B24). Built by code."""
     p = state.profile or {}

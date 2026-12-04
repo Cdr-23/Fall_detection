@@ -13,6 +13,7 @@ from .profiles import get_profile
 from .state import IncidentState
 
 MAX_SPEAK_WORDS = 25
+AUTO_LISTEN_S = 10.0          # after a question (text with '?'), the tool listens without an extra LLM turn
 TIMEOUTS = {"look_again": 40.0, "speak": 30.0, "ask_gesture": 40.0, "notify_contact": 10.0}
 
 
@@ -74,7 +75,10 @@ class ToolBox:
         if isinstance(r, dict) and "error" in r:
             return r
         self.state.add_said(text, self.clock())
-        return {"said": text}
+        if "?" not in text:
+            return {"said": text}
+        heard = await self.t_listen(AUTO_LISTEN_S)       # a question is always followed by listening
+        return {"said": text, "heard": heard}
 
     async def t_listen(self, seconds=10, **_) -> dict:
         try:

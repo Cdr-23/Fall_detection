@@ -26,7 +26,6 @@ QUESTION = "Hello, this is your home safety system. Did you fall? Can you hear m
 CALLING = "I am calling for help now. Stay where you are."
 HELP_COMING = "Help is on the way."
 CLOSING = "Thank you. I will not call for help. Take care."
-FIRST_LISTEN_S = 10.0
 TURN_TIMEOUT_S = 20.0
 
 
@@ -103,14 +102,11 @@ class Incident:
         p = await self.tools.t_get_profile()
         self.step("Read the profile at the alert.", "get_profile", {}, p)
         if self.store is not None:
-            memory.seed_demo_notes(self.store)
             n = await self.tools.t_recall_notes()
             self.step("Read the approved notes at the alert.", "recall_notes", {}, n)
         self.tools.pending_look = asyncio.create_task(self.io.look_again())
-        r = await self.tools.t_speak(QUESTION)
+        r = await self.tools.t_speak(QUESTION)           # a question: the tool listens for the answer
         self.step("Ask at once, while the images are checked.", "speak", {"text": QUESTION}, r)
-        r = await self.tools.t_listen(FIRST_LISTEN_S)
-        self.step("Listen for the answer.", "listen", {"seconds": FIRST_LISTEN_S}, r)
 
         # 2. LLM turns under the guardrails
         error = None
@@ -125,7 +121,7 @@ class Incident:
 
             self.health.turns += 1
             self.turn = self.health.turns
-            user = user_message(self.state.render(self.clock()), error)
+            user = user_message(self.state.render(self.clock()), error, guardrails.key_facts(self.state))
             remaining = self.max_seconds - (self.clock() - self.state.t_start)
             try:
                 raw = await asyncio.wait_for(self.llm.step(SYSTEM, user, self.state),
@@ -176,8 +172,9 @@ async def run_incident(alert: CandidateAlert, io, *, llm=None, store=None, resid
     if llm is None:
         from .llm import OllamaLLM
         llm = OllamaLLM(timeout=turn_timeout)
-    if store is None:
+    if store is None:                                  # live system: the real log, with the demo note
         store = Store()
+        memory.seed_demo_notes(store)
     rid = resident_id or config.RESIDENT_ID
     inc = Incident(alert, io, llm, store, rid, clock, max_turns, max_seconds, turn_timeout, trace)
     store.start_incident(alert.alert_id, rid, alert.t_fall, alert.t_confirm)
