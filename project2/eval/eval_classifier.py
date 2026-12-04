@@ -1,7 +1,9 @@
 """Evaluation 7.2: the response classifier (B10) on the hand-written test set, once.
 
-Test set: project2/data/responses_test.csv (text,label,author), written by hand by the three
-coders before seeing the trained model; never used for training or tuning.
+Test set: project2/data/responses_test.csv (text,label,author), written for the test before any
+evaluation run; never used for training or tuning. The report says who wrote the sentences and
+gives the results per author: sentences drafted with an AI (authors ending in "ai" or
+"ai-assistant") are flagged, those of the assistant that built the classifier are not independent.
 
 Three classifiers, all with the same decision rule (classifier.decide: needs_help if
 p >= 0.30, answers of fewer than 2 words are "confused"):
@@ -190,13 +192,20 @@ def main(argv=None):
              "llm": f"Local LLM alone, zero-shot ({a.llm})"}
     authors = sorted({r.get("author", "") for r in test})
     counts = {c: true.count(c) for c in LABELS}
-    L = ["# Response classifier on the hand-written test set (evaluation 7.2)", "",
-         f"Test set: {len(test)} sentences written by hand ({', '.join(a for a in authors if a) or 'authors not given'}), "
+    by_author = {au: sum(1 for r in test if r.get("author", "") == au) for au in authors}
+    L = ["# Response classifier on the test set (evaluation 7.2)", "",
+         f"Test set: {len(test)} sentences ({', '.join(f'{au or 'unknown'}: {n}' for au, n in by_author.items())}), "
          f"{counts}, never used for training or tuning; this evaluation is run **once**. Same decision rule for "
          f"all models: `needs_help` if p >= {classifier.NEEDS_HELP_THRESHOLD}, answers of fewer than 2 words are "
          "`confused`. Training data for models 1 and 2: `data/responses_train.csv` "
          f"({len(train)} generated sentences).", "",
-         "**Elimination criterion: no `needs_help` answer classified `ok`.**", "",
+         "**Elimination criterion: no `needs_help` answer classified `ok`.**", ""]
+    if any(au.endswith("ai") or au == "ai-assistant" for au in authors):
+        L += ["**Caveat on the test set:** sentences whose author ends in `ai` were drafted with an AI, not written "
+              "by hand. Those of `ai-assistant` were written by the same AI assistant that generated the training "
+              "data and tuned the classifier on its development checks: they are **not independent**, and results "
+              "on them are probably optimistic. See the per-author table.", ""]
+    L += [
          "| Model | Accuracy (95 % interval) | needs_help -> ok | Recall needs_help | Recall ok | Recall confused | Median latency |",
          "|---|---|---|---|---|---|---|"]
     for m, r in res.items():
@@ -204,6 +213,16 @@ def main(argv=None):
         L.append(f"| {names[m]} | {r['correct']}/{r['n']} = {100 * r['acc']:.0f} % ({100 * lo:.0f}-{100 * hi:.0f} %) | "
                  f"**{r['needs_help_as_ok']}** | {fmt_frac(r['recall']['needs_help'])} | {fmt_frac(r['recall']['ok'])} | "
                  f"{fmt_frac(r['recall']['confused'])} | {1000 * statistics.median(runs[m][1]):.0f} ms |")
+    L += ["", "Per author (accuracy; needs_help classified ok):", "",
+          "| Model | " + " | ".join(au or "unknown" for au in authors) + " |", "|---|" + "---|" * len(authors)]
+    for m in runs:
+        cells = []
+        for au in authors:
+            idx = [i for i, r in enumerate(test) if r.get("author", "") == au]
+            k = sum(preds[m][i] == true[i] for i in idx)
+            nh = sum(1 for i in idx if true[i] == "needs_help" and preds[m][i] == "ok")
+            cells.append(f"{k}/{len(idx)} ({100 * k / len(idx):.0f} %); {nh}")
+        L.append(f"| {names[m]} | " + " | ".join(cells) + " |")
     for m, r in res.items():
         L += ["", f"### {names[m]}", "", "Confusion matrix (rows = truth, columns = prediction):", "",
               "| | " + " | ".join(LABELS) + " |", "|---|" + "---|" * len(LABELS)]
