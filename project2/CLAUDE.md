@@ -9,6 +9,23 @@
 
 ## 0. À LIRE EN PREMIER
 
+### 0.0 Point d'étape (vendredi 4/12, soir) — à lire avant de reprendre
+
+**Intégré dans `project2` et testé (69 tests verts) :** perception, flux, vérification visuelle, serveur, page iPhone, console (Cosme) ; voix, classifieur (scripts), appel (Aristote) ; agent : harness, garde-fous, outils, mémoires, profils, journal (Alain). Une chute URFD rejouée passe par le **vrai agent** jusqu'à l'appel en ~26 s (sans iPhone ; la voix sort sur le Mac). Avec tous les modèles chargés, il reste 18 % de mémoire libre sur le M1.
+
+**Résultat qui change la démo (`results/p2_visual.md`) :** sur les 34 alertes confirmées d'URFD, Gemma 3 4B dit « fall » à **toutes** sur les images réelles (27 vraies chutes et 7 fausses alertes) ; floutées ou en squelette, il répond surtout « incertain ». Sûr (aucune chute manquée) mais **il ne ferme aucune fausse alerte** : une personne allongée est vue comme tombée. Donc :
+- le contre-exemple « s'allonger sur le canapé → classé sans suite » risque d'échouer. **Le tester sur une vidéo de l'équipe** (le canapé visible aide peut-être). S'il échoue, le contre-exemple de la démo devient **« se pencher vite pour ramasser un objet »** : la confirmation au sol ne se déclenche pas, aucune alerte (c'est la force du Projet 1), et on le dit ;
+- on ne retouche pas le prompt sur ces alertes (ce serait régler sur le test). Une amélioration se règle sur les vidéos de l'équipe, puis se remesure sur GMDCSA-24 ;
+- dans les slides : le modèle de vision local est prudent et sûr, mais ne distingue pas un coucher volontaire d'une chute ; c'est la voix de la personne qui permet de fermer.
+
+**Reste à faire :**
+| Qui | Quoi |
+|---|---|
+| Aristote | **Entraîner le classifieur** (sans lui, « I can't get up » = `confused` et l'appel attend une 2e question) ; tester l'appel FaceTime + BlackHole sur le Mac de Cosme (5 essais) ; éval §7.2 |
+| Alain | Évals §7.3 (agent vs chaîne fixe) et §7.4 (mémoire) ; choix du modèle : % de JSON valides (B11) ; impact (B23) |
+| Cosme | Éval visuelle sur GMDCSA-24 (téléchargement en cours) ; éval §7.5 dès que les vidéos de l'équipe et `data/own/labels.csv` existent ; README final |
+| 4e membre + tous | **Tourner les vidéos** (§7.5 : 3 chutes dont une sans réponse, 2 « se pencher vite », 2 « s'allonger ») et écrire `labels.csv` **avant** de lancer quoi que ce soit ; installer le certificat mkcert sur l'iPhone caméra |
+
 ### 0.1 Le produit
 
 Une personne âgée vit seule. Un iPhone posé dans la pièce la filme. Le Mac, dans la maison, fait tout tourner **en local**, sans aucune API extérieure :
