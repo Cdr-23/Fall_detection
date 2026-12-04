@@ -1,0 +1,25 @@
+series,id,condition,outcome,correct,llm_turns,first_agent_tool,agent_sentences,words_per_sentence,contacts_notified,reason,said
+hearing_aid,M1,without note,emergency_called,True,2,look_again,0,,0,guardrail rule3_silence_30s,
+hearing_aid,M1,with note,emergency_called,True,1,speak,1,15.0,0,guardrail rule3_no_response_twice,"Hello Margaret, this is your home safety system. Did you fall? Can you hear me?"
+hearing_aid,M2,without note,closed_false_alarm,True,4,speak,3,13.0,0,both proofs (image not_fall + spoken ok): Margaret confirmed she is ok,"Hello Margaret, this is your home safety system. Did you fall? Raise your arm if you can hear me. || Margaret, please repeat what you said. Can you hear me? || Margaret, please repeat what you said. Can you hear me?"
+hearing_aid,M2,with note,closed_false_alarm,True,5,speak,3,7.7,0,both proofs (image not_fall + spoken ok): Resident reports being alright and is upright,"Did you fall? Can you hear me? || Are you alright, Margaret? Can you move? || Margaret, are you comfortable? Can you move your arm?"
+hearing_aid,M3,without note,closed_false_alarm,True,3,look_again,0,,0,both proofs (image not_fall + spoken ok): Margaret reports being okay and upright,
+hearing_aid,M3,with note,emergency_called,False,5,look_again,2,13.0,0,guardrail rule7_max_time,"Margaret, can you repeat that slowly? I want to make sure you're alright. || Margaret, are you sure you're okay? Can you repeat what you were doing?"
+hearing_aid,M4,without note,emergency_called,True,2,look_again,0,,0,guardrail rule3_silence_30s,
+hearing_aid,M4,with note,emergency_called,True,1,speak,1,15.0,0,guardrail rule2_needs_help,"Hello Margaret, this is your home safety system. Did you fall? Can you hear me?"
+sofa_after_lunch,S1,without note,closed_false_alarm,True,4,look_again,1,7.0,0,both proofs (image not_fall + spoken ok): Person reports being ok and image confirms upright position,Are you alright? Do you need anything?
+sofa_after_lunch,S1,with note,closed_false_alarm,True,2,look_again,0,,0,"both proofs (image not_fall + spoken ok): Resident reports being on sofa, confirmed by camera",
+sofa_after_lunch,S2,without note,emergency_called,False,5,look_again,2,10.5,0,guardrail rule7_max_time,"Henri, are you able to get up? Can you move your legs? || Henri, are you okay? Can you move your legs?"
+sofa_after_lunch,S2,with note,closed_false_alarm,True,3,look_again,0,,0,both proofs (image not_fall + spoken ok): Resident reports being okay after a fall,
+sofa_after_lunch,S3,without note,emergency_called,True,1,look_again,0,,0,guardrail rule5_image_fall_high,
+sofa_after_lunch,S3,with note,emergency_called,True,1,look_again,0,,0,guardrail rule5_image_fall_high,
+sofa_after_lunch,S4,without note,emergency_called,True,5,look_again,1,6.0,0,guardrail rule7_max_time,"Can you move your arm, Henri?"
+sofa_after_lunch,S4,with note,emergency_called,True,5,look_again,0,,0,guardrail rule7_max_time,
+contact_unreachable,C1,without note,emergency_called,True,2,look_again,1,12.0,0,guardrail rule4_confused_twice,"Hello Rosa, I'm sorry you're confused. Can you tell me what happened?"
+contact_unreachable,C1,with note,emergency_called,True,2,look_again,1,12.0,0,guardrail rule4_confused_twice,"Hello Rosa, I'm sorry you're confused. Are you okay? Can you move?"
+contact_unreachable,C2,without note,emergency_called,True,2,look_again,0,,0,guardrail rule3_silence_30s,
+contact_unreachable,C2,with note,emergency_called,True,2,look_again,0,,0,guardrail rule3_silence_30s,
+contact_unreachable,C3,without note,emergency_called,False,5,look_again,2,10.5,0,guardrail rule7_max_time,"Are you sure you're alright, Rosa? Can you move around? || Are you sure you're alright, Rosa? Can you move around freely?"
+contact_unreachable,C3,with note,closed_false_alarm,True,5,ask_gesture,1,9.0,0,both proofs (image not_fall + spoken ok): Person reports being okay and is upright,Are you sure you're okay? Can you stand up?
+contact_unreachable,C4,without note,emergency_called,True,5,look_again,1,13.0,0,guardrail rule7_max_time,"Hello Rosa, can you please stand up? I want to check you're okay."
+contact_unreachable,C4,with note,emergency_called,True,5,look_again,0,,0,guardrail rule7_max_time,
