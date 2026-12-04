@@ -23,7 +23,7 @@ def env(key, default=None):
 
 
 OLLAMA_HOST = env("OLLAMA_HOST", "http://127.0.0.1:11434")
-LLM_MODEL = env("LLM_MODEL", "qwen2.5vl:3b")
+LLM_MODEL = env("LLM_MODEL", "gemma3:4b")
 VISUAL_VARIANT = env("VISUAL_VARIANT", "raw")
 KEEP_INCIDENT_MEDIA = env("KEEP_INCIDENT_MEDIA", "0") == "1"
 SERVER_PORT = int(env("SERVER_PORT", "8443"))
