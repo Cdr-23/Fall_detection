@@ -33,7 +33,9 @@ are written only during an incident, then deleted.
 git checkout project2
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -r project2/requirements.txt
-brew install ollama mkcert ffmpeg && ollama serve &  && ollama pull gemma3:4b
+brew install ollama mkcert ffmpeg
+ollama serve &
+ollama pull gemma3:4b
 cp project2/.env.example project2/.env        # demo numbers, model, port
 cd project2 && ../.venv/bin/python -m fallagent   # prints the iPhone and console URLs
 ```
