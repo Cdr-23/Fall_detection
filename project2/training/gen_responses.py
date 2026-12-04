@@ -80,6 +80,10 @@ TEMPLATES = {
         "{pre}yes I can hear you, I'm {fine}.",
         "{pre}I'm {fine}, no need to call anyone.",
         "{pre}everything's {fine}, {why}.",
+        "{pre}no need to {request}, I'm {fine}.",
+        "{pre}don't {request}, I'm {fine}, really.",
+        "{pre}I'm on the {ground} on purpose, {why}.",
+        "{pre}I'm doing my exercises on the {ground}, I'm {fine}.",
     ],
     "needs_help": [
         "{pre}I can't get up.",
@@ -89,6 +93,10 @@ TEMPLATES = {
         "{pre}{plea}, I can't move my {part}.",
         "{pre}I feel {bad}.",
         "{pre}I think I broke my {part}.",
+        "{pre}{ask} {request}?",
+        "{pre}{request}, please.",
+        "{pre}I need someone to {request}.",
+        "{pre}I'm {floorpos}on the {ground}{floortail}",
     ],
     "confused": [
         "{pre}{huh}",
@@ -107,6 +115,14 @@ SLOTS = {
             "I was looking under the bed", "I sat down on purpose", "I was just lying on the sofa"],
     "part": ["hip", "wrist", "back", "leg", "head", "knee", "arm", "shoulder", "ankle"],
     "plea": ["please help me", "help me please", "call my daughter", "call an ambulance", "I need help", "call someone"],
+    "ask": ["can you", "could you", "would you", "will you"],
+    "request": ["call my daughter", "call my son", "call my neighbour", "send someone over", "call the doctor",
+                "call an ambulance", "get someone to help me", "assist me", "give me a hand", "help me get up",
+                "fetch somebody", "phone my husband", "come and help me", "get me some help", "tell my family"],
+    "floorpos": ["", "stuck ", "still ", "lying ", "down "],
+    "ground": ["floor", "ground"],
+    "floortail": [".", " and I can't get up.", ", please come.", " in the kitchen.", " in the bathroom.",
+                  ", I slipped.", " and it hurts.", ", I've been here a while."],
     "bad": ["dizzy", "faint", "sick", "very cold", "weak", "short of breath"],
     "huh": ["what?", "hmm?", "yes.", "no.", "pardon?", "eh?", "hello?", "who's there?"],
     "name": ["John", "Mary", "Robert", "mum", "Peter", "darling"],
@@ -122,7 +138,8 @@ def expand_templates(rng: random.Random, per_template: int = 30) -> list[tuple[s
             keys = re.findall(r"{(\w+)}", t)
             combos = list(itertools.product(*[SLOTS[k] for k in keys]))
             rng.shuffle(combos)
-            for combo in combos[:per_template]:
+            n = 2 * per_template if "{request}" in t else per_template   # many request wordings
+            for combo in combos[:n]:
                 s = t.format(**dict(zip(keys, combo)))
                 rows.append((s[0].upper() + s[1:], label, "template"))
     return rows
@@ -203,10 +220,18 @@ def main(argv=None):
     ap.add_argument("--per-call", type=int, default=20, help="sentences asked per call")
     ap.add_argument("--noise-frac", type=float, default=0.3, help="share of sentences also added with ASR noise")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--reuse-llm", default=None, metavar="CSV",
+                    help="take the LLM sentences of an earlier run from this CSV instead of calling the LLM again")
     a = ap.parse_args(argv)
     rng = random.Random(SEED)
 
-    rows = generate_llm(a.model, a.calls, a.per_call, rng) + expand_templates(rng)
+    if a.reuse_llm:
+        with open(a.reuse_llm, newline="", encoding="utf-8") as f:
+            llm = [(r["text"], r["label"], r["source"]) for r in csv.DictReader(f) if r["source"] == f"llm:{a.model}"]
+        print(f"reusing {len(llm)} LLM sentences from {a.reuse_llm}")
+    else:
+        llm = generate_llm(a.model, a.calls, a.per_call, rng)
+    rows = llm + expand_templates(rng)
     rows += [(asr_noise(t, rng), lab, src + "+asr") for t, lab, src in rows if rng.random() < a.noise_frac]
 
     test_norm = set()
