@@ -68,3 +68,22 @@ def test_texts_start_with_demo():
     assert call.message_text("x").startswith("DEMO")
     assert call.spoken_text("Margaret fell.").startswith("Emergency alert, demo.")
     assert call.spoken_text("Emergency alert, demo. Margaret fell.").count("demo") == 1
+
+
+def test_input_switched_to_blackhole_and_restored(monkeypatch, no_real_side_effects):
+    monkeypatch.setattr(call.shutil, "which", lambda name: "/fake/" + name)
+
+    def fake_run(cmd, **kw):
+        no_real_side_effects.append(cmd)
+
+        class R:
+            returncode, stderr = 0, ""
+            stdout = "MacBook Pro Microphone" if cmd[-1] == "-c" else ""
+        return R()
+    monkeypatch.setattr(call, "_run", fake_run)
+    monkeypatch.setattr(call, "_macos_major", lambda: 27)
+    out = call.call_emergency_line("test", allowed=ALLOWED)
+    assert out["call"] == "placed"
+    switches = [c[-1] for c in no_real_side_effects if c[0].endswith("SwitchAudioSource") and "-s" in c]
+    assert switches == [call.SPEAK_DEVICE, "MacBook Pro Microphone"]        # BlackHole, then restored
+    assert not any("System Events" in " ".join(map(str, c)) for c in no_real_side_effects)  # no click on 26+
