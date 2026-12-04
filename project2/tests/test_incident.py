@@ -39,3 +39,13 @@ def test_closes_only_with_both_proofs():
                FakeIO(["confused", "confused"], "not_fall")):
         out = run(io)
         assert out.kind == "emergency_called" and io.called
+
+
+def test_typed_answer_without_trained_classifier_is_confused(monkeypatch):
+    import fallagent.live_io as L
+
+    def boom(text):
+        raise FileNotFoundError("no model")
+    monkeypatch.setattr(L, "_optional", lambda m, n: boom if n == "classify" else None)
+    io = L.LiveIO(pipeline=None, phone=None, mic=None)
+    assert io._classify("I can't get up", 0.0).cls == "confused"

@@ -271,7 +271,23 @@ async def warmup():
         warm = _optional(mod, "warm_up") or _optional(mod, "warmup")
         if warm:
             await asyncio.to_thread(warm)
+    from .live_io import fixed_sentences, synth
+    for text in fixed_sentences():
+        await asyncio.to_thread(synth, text)
     return {"ok": True, "seconds": round(time.time() - t0, 1), "visual": v.verdict}
+
+
+@app.post("/api/notes/{note_id}/{action}")
+async def note_action(note_id: int, action: str):
+    """The operator approves or rejects a memory note proposed by the agent (B14)."""
+    memory = _optional("fallagent.agent.memory", action) if action in ("approve", "reject") else None
+    Store = _optional("fallagent.store", "Store")
+    if memory is None or Store is None:
+        raise HTTPException(404, "memory not available")
+    note = await asyncio.to_thread(memory, Store(), note_id)
+    if not note:
+        raise HTTPException(404, "unknown note")
+    return {"ok": True, "status": action + "d"}
 
 
 @app.get("/api/incident/{alert_id}/{name}")
