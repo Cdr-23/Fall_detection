@@ -1,0 +1,45 @@
+# B23 - Project 2 additions to the impact model of project 1 (config/impact.yaml, read only).
+# The project 2 system changes two inputs of src/impact.py:
+#   false alerts that reach the operator  x (1 - s)   s = share of false alerts closed without operator
+#   detection rate                         x (1 - m)   m = share of real falls closed by mistake
+# s and m are products of factors. Measured factors are read by eval/impact_p2.py from
+# project2/results (never typed here). The factors below cannot be measured with our data yet:
+# each has a value, a low/high range and `hypothesis: true`, as in config/impact.yaml.
+
+answers_when_false_alert:
+  value: 0.8
+  low: 0.5
+  high: 0.95
+  hypothesis: true
+  note: >-
+    Share of false alerts where the person is present, awake and answers within the listening
+    window. Not measurable with public clips (nobody answers in URFD).
+
+ok_classified_ok:
+  value: 0.9
+  low: 0.7
+  high: 1.0
+  hypothesis: true
+  pending: "section 7.2 (results/p2_classifier.md): accuracy of the class ok"
+  note: Share of spoken "I'm fine" answers that the voice pipeline classifies as ok.
+
+says_ok_after_real_fall:
+  value: 0.1
+  low: 0.0
+  high: 0.3
+  hypothesis: true
+  note: >-
+    Share of real falls where the person says they are fine (denial, confusion): the T12 case of
+    the simulator. Only matters if the image check also says not_fall on a real fall.
+
+needs_help_classified_ok:
+  value: 0.0
+  low: 0.0
+  high: 0.05
+  hypothesis: true
+  pending: "section 7.2: needs_help classified ok (must be 0)"
+  note: Share of answers asking for help that the classifier calls ok.
+
+# Sensitivity only: what the system would be worth if the image check could clear this share of
+# false alerts (it clears none on URFD today). Not a result.
+what_if_image_clears: [0.0, 0.1, 0.25, 0.5]
