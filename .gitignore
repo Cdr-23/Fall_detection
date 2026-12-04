@@ -9,3 +9,4 @@ results/demo/
 project2/.env
 project2/runtime/
 project2/models/
+!project2/data/
