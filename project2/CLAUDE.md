@@ -110,6 +110,13 @@ KEEP_INCIDENT_MEDIA=0
 SERVER_PORT=8443
 ```
 
+**Mesuré sur le Mac de démo le 4/12 (`results/p2_model_choice.md`) — à respecter :**
+- `qwen2.5vl:3b` **ne se charge pas** dans Ollama 0.40 (architecture inconnue) : le modèle est **`gemma3:4b`** (2,8 Go chargé), pour la vérification visuelle **et** l'agent. Ne pas télécharger `qwen2.5vl:3b`.
+- Vérification visuelle : les 4 images partent en **une seule mosaïque 2×2** (sinon ~8 s par image) : **~11,5 s**.
+- **Un tour d'agent (texte, JSON court) coûte ~6,5 s.** Conséquence pour Aristote : le chemin rapide doit être tenu par le code. Dès l'alerte, `look_again` et la première question (`speak` puis `listen`) partent **en parallèle**, sans attendre un tour de LLM ; un `needs_help` entendu déclenche l'appel **directement par les garde-fous** (§6, règle 2). Le LLM prend la main pour les cas ambigus (silence, réponse confuse, verdict incertain, mémoire), où il a le temps.
+- Avec Gemma chargé, il reste ~16 % de mémoire libre : Whisper `base.en` et Kokoro, pas plus gros.
+- Le flux en direct reproduit le Projet 1 si l'échelle du corps est **étalonnée** (`results/p2_stream_parity.md` : 26/30 chutes et 8 fausses alertes confirmées sur URFD, contre 27/30 et 7 hors ligne) ; à froid, 13 fausses alertes. D'où un bouton **Calibrate** (la personne reste debout 5 s à l'installation), et en démo le présentateur reste debout avant de tomber.
+
 **Budget mémoire visé (8 Go)** : macOS + navigateur + Python ~3,5 Go ; modèle multimodal 4 bits ~3 Go ; Whisper `base.en` ~0,3 Go ; Kokoro ~0,4 Go ; YOLO + boosting ~0,2 Go ; classifieur + VAD ~0,1 Go. **Un seul modèle multimodal** sert à la fois à la vérification visuelle et à l'agent. Rien d'autre de gros ne doit être chargé.
 
 ---
@@ -252,6 +259,23 @@ class AgentIO(Protocol):
     async def call_emergency_line(self, summary: str) -> dict: ...   # B24 ; {"message": "sent|failed", "call": "placed|failed"}
 ```
 
+### 4.4 Points de branchement déjà codés par Cosme (signatures exactes attendues)
+
+`live_io.py` et `incident.py` appellent vos modules **s'ils existent**, avec un repli sûr sinon (le repli ne peut mener qu'à une escalade). Respectez exactement ces noms et signatures :
+
+| Module (propriétaire) | Fonction | Appelée par | Repli tant qu'elle n'existe pas |
+|---|---|---|---|
+| `fallagent/voice/tts.py` (Aristote) | `synthesize(text: str) -> bytes` (WAV) ; `warm_up()` | `LiveIO.speak` (envoyé à l'iPhone) ; bouton Warm-up | voix `say` de macOS |
+| `fallagent/voice/stt.py` (Aristote) | classe `Listener` : `feed(pcm: bytes)` (le serveur lui envoie chaque paquet du micro), `async listen(seconds) -> Heard` ; `warm_up()` | `LiveIO.listen` ; bouton Warm-up | réponse tapée dans la console, sinon `no_response` |
+| `fallagent/voice/classifier.py` (Aristote) | `classify(text: str) -> tuple[str, dict]` | `LiveIO` pour les réponses tapées | `confused` (jamais `ok`) |
+| `fallagent/voice/call.py` (Aristote) | `call_emergency_line(summary: str) -> dict` (synchrone, appelée dans un thread) | `LiveIO.call_emergency_line` | appel marqué **SIMULATED** sur la console |
+| `fallagent/agent/harness.py` (Alain) | `async run_incident(alert: CandidateAlert, io: AgentIO) -> Outcome` | `incident.run` | `incident.fixed_chain` (chaîne fixe qui respecte les garde-fous) |
+
+- **Micro :** le serveur envoie chaque paquet PCM 16 kHz int16 de l'iPhone à `stt.Listener.feed` (et à `MicStream`, qui sert seulement à savoir si le micro est vivant). L'iPhone coupe son micro pendant qu'il parle : le système ne s'entend jamais lui-même.
+- **Événements :** le harness publie lui-même `agent_step`, `guardrail` et `note` (`bus.publish(type, payload)`) ; `LiveIO` publie déjà `visual`, `speak`, `heard`, `call` ; `incident.run` publie `outcome` et l'état.
+- **Pas de parallélisme caché :** `incident.fixed_chain` montre le chemin rapide attendu (regarder et parler en parallèle, appeler sans attendre l'image si la personne demande de l'aide) : c'est aussi la « politique experte » de référence pour §7.3.
+- **Tester sans iPhone :** `cd project2 && ../.venv/bin/python -m uvicorn fallagent.server:app --port 8765`, puis la console sur `http://localhost:8765/console`, bouton **Replay** sur `data/raw/fall-01-cam0.mp4`, et une réponse tapée dans la console.
+
 Profil, notes et journal ne passent pas par `AgentIO` : l'agent les lit directement (`store.py`, `memory.py`, `data/`).
 
 ---
@@ -266,7 +290,7 @@ Chaque brique : fichier(s), ce qu'elle fait exactement, critère d'acceptation. 
 
 - **B1 — iPhone client** (`phone/`, `server.py`). Page servie en HTTPS par le Mac (`mkcert` : installer le certificat racine sur l'iPhone une fois). Un gros bouton **Start** (nécessaire sur iOS pour autoriser caméra, micro et son). Envoie par WebSocket `/ws/phone` : images JPEG 640 px de large, qualité 0,7, **10 images/s**, et le micro en PCM 16 bits mono 16 kHz (AudioWorklet, paquets de 100 ms). Reçoit et joue les WAV de B8. Affiche un indicateur discret (point vert = surveillance). Accepté si : 10 images/s reçues pendant 10 min sans fuite mémoire, son joué et micro reçu sur l'iPhone de Cosme.
 - **B2 — Pose** (`perception/pose.py`). YOLOv8n-pose du Projet 1 (`yolov8n-pose.pt`, `conf=0.25`, MPS si disponible), image entière. Renvoie une ligne au **format des poses du Projet 1** (`person, kp0_x … kp16_c, bx1…by2, img_w, img_h`). Accepté si : ≥ 8 images/s sur le M1, et sur une image URFD la sortie est identique à `src/extract_pose.py` (à 1 px près).
-- **B3 — Fenêtres en flux** (`perception/stream.py`). Reprend la logique de `src/preprocess.py` et `src/features.py` **sans les modifier**, mais en causal : à chaque nouvelle image, mise à jour ; toutes les 5 images, une fenêtre des 30 dernières images. Échelle = **médiane glissante de la longueur du torse sur les 90 dernières images détectées** (au lieu de toute la vidéo). Interpolation des trous seulement vers le passé (pas d'attente de l'image suivante). Rééchantillonnage à 30 images/s par horodatage. Accepté si : (a) avec l'échelle hors ligne injectée, les 26 features sont identiques à `features.parquet` (tolérance 1e-6) sur 5 séquences URFD ; (b) avec l'échelle causale, rejouer les 70 séquences URFD dans le flux puis passer B4 + B5 donne un rappel d'événements et un nombre de fausses alertes **rapportés** dans `results/p2_stream_parity.md` (pas de seuil à atteindre, mais tout écart > 2 chutes est expliqué).
+- **B3 — Fenêtres en flux** (`perception/stream.py`). Reprend la logique de `src/preprocess.py` et `src/features.py` **sans les modifier**, mais en causal : à chaque nouvelle image, mise à jour ; toutes les 5 images, une fenêtre des 30 dernières images. Échelle = **médiane de la longueur du torse sur les 5 dernières minutes d'images où il est visible** (au lieu de toute la vidéo ; une fenêtre de 90 images, essayée d'abord, se trompait de 12 % sur l'échelle contre 5,6 %). Interpolation des trous seulement vers le passé (pas d'attente de l'image suivante). Rééchantillonnage à 30 images/s par horodatage. Accepté si : (a) avec l'échelle hors ligne injectée, les 26 features sont identiques à `features.parquet` (tolérance 1e-6) sur 5 séquences URFD ; (b) avec l'échelle causale, rejouer les 70 séquences URFD dans le flux puis passer B4 + B5 donne un rappel d'événements et un nombre de fausses alertes **rapportés** dans `results/p2_stream_parity.md` (pas de seuil à atteindre, mais tout écart > 2 chutes est expliqué).
 - **B4 — Détecteur** (`perception/stream.py`). `run_boosting.predict_proba` sur chaque fenêtre → `DetectorTick` publié sur le bus.
 - **B5 — Confirmation au sol** (`perception/stream.py`). Même règle que `src/confirm.py` (candidat `p1 >= 0.5`, puis 3 fenêtres consécutives `p2 >= 0.5` dans les 90 images suivantes), appliquée en flux. Émet **un seul** `CandidateAlert` par incident ; pas de nouvel incident tant que le précédent n'est pas clos.
 - **B6 — Tampon d'images** (`perception/buffer.py`). File circulaire en mémoire des 5 dernières secondes de JPEG. `snapshot(times)` renvoie les images les plus proches des instants demandés. Rien n'est écrit sur disque hors incident ; médias d'incident dans `runtime/<alert_id>/`, effacés à la clôture (sauf `KEEP_INCIDENT_MEDIA=1`). Test : aucun fichier créé sans alerte.

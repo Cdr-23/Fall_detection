@@ -1,0 +1,4 @@
+pipeline,falls_raw,false_alerts_raw,falls_confirmed,false_alerts_confirmed,mean_abs_p1_diff_vs_offline
+offline (project 1),29/30,15,27/30,7,0.0
+"streaming, cold start (causal scale)",29/30,27,26/30,13,0.031218364129376883
+"streaming, calibrated scale",29/30,16,26/30,8,0.0026232468131106566

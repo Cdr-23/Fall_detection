@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Home safety camera</title>
+<style>
+  :root { color-scheme: dark; --bg:#0d0f12; --ink:#e9ecef; --mute:#8a929c; --ok:#2fbf71; --alert:#ff4f00; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+    font: 17px/1.4 -apple-system, system-ui, sans-serif; }
+  main { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); text-align:center; }
+  #start { font: 600 22px/1 inherit; padding: 22px 44px; border-radius: 40px; border:0;
+    background: var(--ink); color: var(--bg); min-height:64px; }
+  #dot { width:18px; height:18px; border-radius:50%; background:var(--mute); display:inline-block; vertical-align:-3px; margin-right:8px; }
+  #dot.on { background:var(--ok); } #dot.alert { background:var(--alert); }
+  #status { font-size:20px; } #sub { color:var(--mute); font-size:15px; max-width:30ch; }
+  video { width: 46vw; max-width:260px; border-radius:12px; opacity:.85; }
+  canvas { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="status"><span id="dot"></span><span id="label">Not started</span></div>
+  <video id="v" playsinline muted autoplay></video>
+  <button id="start" type="button">Start</button>
+  <div id="sub">Point the phone at the room, whole body in view. Keep this screen open.</div>
+  <canvas id="c"></canvas>
+</main>
+<script>
+{
+  const FPS = 15, WIDTH = 640, QUALITY = 0.7;
+  const $ = id => document.getElementById(id);
+  let ws, ctx, playing = false, wakeLock = null, sending = false;
+
+  const status = (text, cls) => { $('label').textContent = text; $('dot').className = cls || ''; };
+
+  const workletCode = `
+    class Mic extends AudioWorkletProcessor {
+      constructor() { super(); this.buf = []; this.ratio = sampleRate / 16000; this.acc = 0; }
+      process(inputs) {
+        const ch = inputs[0][0];
+        if (ch) {
+          for (let i = 0; i < ch.length; i++) {
+            this.acc += 1;
+            if (this.acc >= this.ratio) { this.acc -= this.ratio; this.buf.push(ch[i]); }
+          }
+          if (this.buf.length >= 1600) {
+            const out = new Int16Array(this.buf.length);
+            for (let i = 0; i < this.buf.length; i++) out[i] = Math.max(-1, Math.min(1, this.buf[i])) * 32767;
+            this.port.postMessage(out.buffer, [out.buffer]);
+            this.buf = [];
+          }
+        }
+        return true;
+      }
+    }
+    registerProcessor('mic', Mic);`;
+
+  function connect() {
+    ws = new WebSocket(`wss://${location.host}/ws/phone`);
+    ws.binaryType = 'arraybuffer';
+    ws.onopen = () => { status('Watching', 'on'); ws.send(JSON.stringify({ type: 'hello' })); };
+    ws.onclose = () => { status('Reconnecting…', ''); setTimeout(connect, 1000); };
+    ws.onmessage = async ev => {
+      if (typeof ev.data === 'string') {
+        const d = JSON.parse(ev.data);
+        if (d.type === 'state') status(d.state === 'MONITORING' ? 'Watching' : d.state.toLowerCase(), d.state === 'MONITORING' ? 'on' : 'alert');
+        return;
+      }
+      const b = new Uint8Array(ev.data);
+      if (b[0] === 3) await play(ev.data.slice(1));
+    };
+  }
+
+  async function play(wav) {
+    playing = true;
+    try {
+      const audio = await ctx.decodeAudioData(wav);
+      const src = ctx.createBufferSource();
+      src.buffer = audio; src.connect(ctx.destination);
+      await new Promise(res => { src.onended = res; src.start(); });
+    } catch (e) { console.error(e); }
+    playing = false;
+    if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'played' }));
+  }
+
+  function sendFrames(video) {
+    const c = $('c'), g = c.getContext('2d');
+    const tick = () => {
+      if (ws && ws.readyState === 1 && video.videoWidth && !sending && ws.bufferedAmount < 1e6) {
+        const h = Math.round(video.videoHeight * WIDTH / video.videoWidth);
+        c.width = WIDTH; c.height = h;
+        g.drawImage(video, 0, 0, WIDTH, h);
+        sending = true;
+        c.toBlob(async blob => {
+          const jpeg = new Uint8Array(await blob.arrayBuffer());
+          const msg = new Uint8Array(9 + jpeg.length);
+          msg[0] = 1;
+          new DataView(msg.buffer).setFloat64(1, performance.now() / 1000, true);
+          msg.set(jpeg, 9);
+          ws.send(msg.buffer);
+          sending = false;
+        }, 'image/jpeg', QUALITY);
+      }
+    };
+    setInterval(tick, 1000 / FPS);
+  }
+
+  $('start').addEventListener('click', async () => {
+    $('start').disabled = true;
+    try {
+      ctx = new AudioContext();
+      await ctx.resume();
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment', width: { ideal: 1280 } },
+        audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+      const video = $('v');
+      video.srcObject = new MediaStream(stream.getVideoTracks());
+      await video.play();
+      const url = URL.createObjectURL(new Blob([workletCode], { type: 'application/javascript' }));
+      await ctx.audioWorklet.addModule(url);
+      const mic = new AudioWorkletNode(ctx, 'mic');
+      ctx.createMediaStreamSource(new MediaStream(stream.getAudioTracks())).connect(mic);
+      mic.port.onmessage = e => {
+        if (playing || !ws || ws.readyState !== 1) return;      // never listen to our own voice
+        const pcm = new Uint8Array(e.data), msg = new Uint8Array(1 + pcm.length);
+        msg[0] = 2; msg.set(pcm, 1); ws.send(msg.buffer);
+      };
+      try { wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+      $('start').style.display = 'none';
+      connect();
+      sendFrames(video);
+    } catch (e) {
+      status('Camera or microphone refused: ' + e.message, 'alert');
+      $('start').disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
