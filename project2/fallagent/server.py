@@ -271,6 +271,9 @@ async def warmup():
         warm = _optional(mod, "warm_up") or _optional(mod, "warmup")
         if warm:
             await asyncio.to_thread(warm)
+    from .live_io import fixed_sentences, synth
+    for text in fixed_sentences():
+        await asyncio.to_thread(synth, text)
     return {"ok": True, "seconds": round(time.time() - t0, 1), "visual": v.verdict}
 
 

@@ -22,6 +22,32 @@ from .contracts import Heard, VisualVerdict, to_payload
 from .perception import visual
 
 GESTURE_PROMPT = "Raise your arm if you can hear me."
+_WAV_CACHE: dict[str, bytes] = {}           # fixed sentences are synthesised once (warm-up)
+
+
+def fixed_sentences() -> list[str]:
+    """Sentences the agent always says: synthesised at warm-up so that the first words come at once."""
+    out = [GESTURE_PROMPT]
+    for mod, names in (("fallagent.agent.harness", ("QUESTION", "CALLING", "HELP_COMING", "CLOSING")),
+                       ("fallagent.incident", ("QUESTION",))):
+        for n in names:
+            v = _optional(mod, n)
+            if isinstance(v, str):
+                out.append(v)
+    return list(dict.fromkeys(out))
+
+
+def synth(text: str) -> bytes:
+    if text in _WAV_CACHE:
+        return _WAV_CACHE[text]
+    tts = _optional("fallagent.voice.tts", "synthesize")
+    try:
+        wav = tts(text) if tts else say_wav(text)
+    except Exception:
+        wav = say_wav(text)
+    if len(_WAV_CACHE) < 64:
+        _WAV_CACHE[text] = wav
+    return wav
 
 
 def _optional(module: str, name: str):
@@ -70,11 +96,7 @@ class LiveIO:
     async def speak(self, text: str) -> None:
         text = " ".join(text.split()[:25])
         bus.publish("speak", {"text": text})
-        tts = _optional("fallagent.voice.tts", "synthesize")
-        try:
-            wav = await asyncio.to_thread(tts or say_wav, text)
-        except Exception:
-            wav = await asyncio.to_thread(say_wav, text)
+        wav = await asyncio.to_thread(synth, text)
         if not await self.phone.play(wav):
             await asyncio.to_thread(play_on_mac, wav)                        # no phone: Mac speakers
 
@@ -104,7 +126,10 @@ class LiveIO:
         clf = _optional("fallagent.voice.classifier", "classify")
         if clf is None:
             return Heard(True, text, "confused", {}, round(time.time() - t0, 2))
-        cls, probs = clf(text)
+        try:
+            cls, probs = clf(text)
+        except Exception:                   # classifier not trained yet: never guess "ok"
+            cls, probs = "confused", {}
         return Heard(True, text, cls, probs, round(time.time() - t0, 2))
 
     def inject_answer(self, text: str):
