@@ -8,5 +8,14 @@ ollama==0.6.5
 python-dotenv==1.2.4
 pillow==13.0.0
 pytest==9.2.0
-# Voice and classifier (Alain): add and pin here: faster-whisper, silero-vad, kokoro, soundfile,
-# sounddevice, transformers, datasets ; bonus (Mac only): mlx-lm
+# Voice, response classifier and emergency call (Aristote). Kokoro downloads its weights and the
+# spaCy English model (en_core_web_sm) on first use; Whisper base.en too.
+faster-whisper==1.2.1
+silero-vad==6.3
+kokoro==0.9.4
+misaki==0.9.4
+soundfile==0.14.0
+sounddevice==0.5.6
+transformers==5.26.0
+datasets==5.2.0
+# bonus (Mac only): mlx-lm
