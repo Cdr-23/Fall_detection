@@ -1,0 +1,51 @@
+text,label,author
+"i'm fine thanks, i just sat down on the floor to sort the laundry",ok,alain-ai
+"no no I'm all right, I was looking for the remote under the couch",ok,alain-ai
+"yes I can hear you, everything's fine here",ok,alain-ai
+"I didn't fall, I'm lying on the bed reading",ok,alain-ai
+"I'm okay dear, I dropped a spoon and picked it up",ok,alain-ai
+"all fine, I was stretching on the rug like every morning",ok,alain-ai
+"I'm good thank you, it's a false alarm",ok,alain-ai
+nothing happened I'm totally fine,ok,alain-ai
+"I'm alright I was playing with the grandkids on the carpet",ok,alain-ai
+"yes yes I'm OK, I was cleaning under the table",ok,alain-ai
+"honestly I'm fine, I was only reaching for a book on the low shelf",ok,alain-ai
+"I'm well, just filling the cat's bowl",ok,alain-ai
+"it's alright, I knelt down to water the plants, I'm standing now",ok,alain-ai
+"I'm perfectly okay, I was doing my yoga",ok,alain-ai
+oh I'm fine I was having a nap on the settee,ok,alain-ai
+"fine thanks, I was getting something from the bottom cupboard",ok,alain-ai
+I am okay I sat on the floor on purpose to fix the plug,ok,alain-ai
+I fell in the bath room and I can't stand up,needs_help,alain-ai
+"please call my daughter, I've hurt my wrist",needs_help,alain-ai
+I'm okay I think but my head is bleeding,needs_help,alain-ai
+I'm fine just a bit dizzy and my legs won't move,needs_help,alain-ai
+"yes I fell, my back hurts a lot",needs_help,alain-ai
+could you send someone to help me up,needs_help,alain-ai
+I slipped on the rug I think something's broken,needs_help,alain-ai
+help me please I'm stuck between the bed and the wall,needs_help,alain-ai
+"I'm alright, it's just my hip, it hurts when I move",needs_help,alain-ai
+I can't breathe properly,needs_help,alain-ai
+it hurts it hurts,needs_help,alain-ai
+"I've been down here a while, I'm cold and I can't get up",needs_help,alain-ai
+"I took a tumble, I think I'm okay but I can't put weight on my foot",needs_help,alain-ai
+need help,needs_help,alain-ai
+I fell I fell call someone,needs_help,alain-ai
+"my need gave way and I'm on the floor, can you get the nurse",needs_help,alain-ai
+"I'm fine. no wait, my arm, I can't move my arm",needs_help,alain-ai
+uh huh,confused,alain-ai
+no,confused,alain-ai
+what? what's that voice?,confused,alain-ai
+is it time for my pills already,confused,alain-ai
+who's speaking please,confused,alain-ai
+the kettle's on the... I don't,confused,alain-ai
+Martha? is that you Martha?,confused,alain-ai
+hm?,confused,alain-ai
+"fine fine, where did I put the bus tickets, the bus is coming",confused,alain-ai
+can you speak up I can't hear you,confused,alain-ai
+oh the television is too loud,confused,alain-ai
+what day is it today,confused,alain-ai
+I was just... the cat... um,confused,alain-ai
+"sorry, wrong number",confused,alain-ai
+yeah,confused,alain-ai
+were am I what is this place,confused,alain-ai

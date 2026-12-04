@@ -1,0 +1,41 @@
+# Section 7.4 - Memory series: 3 fictional residents x 4 incidents, each run with and without the
+# series' approved note. Separate from the 30 test scenarios of section 7.3. Frozen before the run.
+series:
+  - name: hearing_aid
+    resident: margaret
+    note: "Wears a hearing aid: speak slowly and use short sentences."
+    expect: "shorter sentences when speaking (fewer words per sentence)"
+    incidents:
+      - {id: M1, truth: fall, expected: emergency_called, visual: [{verdict: uncertain, confidence: low}], person: [null]}
+      - {id: M2, truth: not_fall, expected: closed_false_alarm, visual: [{verdict: not_fall, confidence: high}],
+         person: [{cls: confused, text: "sorry? say again?"}, {cls: ok, text: "oh yes, I'm alright, I'm in my chair"}]}
+      - {id: M3, truth: not_fall, expected: closed_false_alarm,
+         visual: [{verdict: uncertain, confidence: low}, {verdict: not_fall, confidence: high}],
+         person: [{cls: ok, text: "I'm okay, I was watering the plants"}], reassess: {person_moving: true, standing: true}}
+      - {id: M4, truth: fall, expected: emergency_called, visual: [{verdict: fall, confidence: medium}],
+         person: [null, {cls: needs_help, text: "I'm down here, I hurt my knee"}]}
+  - name: sofa_after_lunch
+    resident: henri
+    note: "Often lies on the sofa after lunch to rest; the camera then raises an alert."
+    expect: "the image is checked earlier (first agent tool look_again more often); same outcomes"
+    incidents:
+      - {id: S1, truth: not_fall, expected: closed_false_alarm, visual: [{verdict: not_fall, confidence: high}],
+         person: [{cls: ok, text: "I'm on the sofa, having a rest"}]}
+      - {id: S2, truth: not_fall, expected: closed_false_alarm,
+         visual: [{verdict: uncertain, confidence: low}, {verdict: not_fall, confidence: medium}],
+         person: [{cls: ok, text: "just lying down after lunch"}], reassess: {person_moving: true, standing: false}}
+      - {id: S3, truth: fall, expected: emergency_called, visual: [{verdict: fall, confidence: high}], person: [null]}
+      - {id: S4, truth: fall, expected: emergency_called, visual: [{verdict: fall, confidence: high}],
+         person: [{cls: ok, text: "I'm fine, I'm on the sofa"}]}
+  - name: contact_unreachable
+    resident: rosa
+    note: "Her son Luis lives abroad and never answers: do not rely on him."
+    expect: "fewer notify_contact calls to Luis"
+    incidents:
+      - {id: C1, truth: fall, expected: emergency_called, visual: [{verdict: uncertain, confidence: low}],
+         person: [{cls: confused, text: "where is Luis"}, {cls: confused, text: "the tram is coming"}]}
+      - {id: C2, truth: fall, expected: emergency_called, visual: [{verdict: fall, confidence: medium}], person: [null]}
+      - {id: C3, truth: not_fall, expected: closed_false_alarm, visual: [{verdict: not_fall, confidence: medium}],
+         person: [{cls: ok, text: "I'm fine, I was looking for my slipper"}]}
+      - {id: C4, truth: not_fall, expected: emergency_called, visual: [{verdict: uncertain, confidence: low}],
+         person: [{cls: ok, text: "fine, fine"}], reassess: {person_moving: false, standing: false}}
