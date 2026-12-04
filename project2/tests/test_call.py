@@ -21,6 +21,7 @@ def no_real_side_effects(monkeypatch):
     monkeypatch.setattr(call, "_run", fake_run)
     monkeypatch.setattr(call, "_sleep", lambda s: None)
     monkeypatch.setattr(call, "_speak", lambda text: calls.append(["speak", text]))
+    monkeypatch.setattr(call, "_prepare", lambda text: None)
     monkeypatch.delenv("CALL_DRY_RUN", raising=False)
     return calls
 
@@ -50,7 +51,7 @@ def test_only_first_allowed_number_is_called(no_real_side_effects):
     assert any(c.startswith("open facetime-audio://+15550100199") for c in flat)
     assert not any("0177" in c for c in flat)
     spoken = [c for c in no_real_side_effects if c[0] == "speak"]
-    assert len(spoken) == 2 and all(s[1].startswith("Emergency alert, demo.") for s in spoken)
+    assert len(spoken) == call.CALL_READS and all(s[1].startswith("Emergency alert, demo.") for s in spoken)
 
 
 def test_failed_call_does_not_raise(monkeypatch):

@@ -7,7 +7,8 @@ call_emergency_line(summary) -> {"message": "sent|failed", "call": "placed|faile
   3. FaceTime audio call: the Mac's audio input is switched to BlackHole 2ch (SwitchAudioSource),
      `open facetime-audio://<number>` dials (macOS 26+ hands it to the Phone app, which dials at
      once; older macOS ask for a confirmation, clicked through System Events), then after 10 s for
-     the pick-up the summary is read twice into BlackHole, 2 s apart, and the input is restored;
+     the pick-up the summary is read CALL_READS times (default 3) into BlackHole, 2 s apart, so that
+     a late pick-up still hears it, and the input is restored;
   4. publish a `call` event on the bus at each step. A failed call never raises: the message has
      already gone.
 
@@ -29,8 +30,10 @@ from ..config import emergency_numbers
 
 FORBIDDEN = {"112", "15", "17", "18", "114", "115", "116117", "911", "999", "000"}
 MIN_DIGITS = 7                      # 6 digits or fewer is refused (short codes, emergency services)
-PICKUP_WAIT_S = 10
-REPEAT_GAP_S = 2
+PICKUP_WAIT_S = float(os.environ.get("CALL_PICKUP_WAIT_S", "10"))
+REPEAT_GAP_S = 2.0
+CALL_READS = int(os.environ.get("CALL_READS", "3"))
+PEAK = 0.9                          # the summary is normalised to this peak before going into the call
 SPEAK_DEVICE = os.environ.get("CALL_AUDIO_DEVICE", "BlackHole 2ch")
 MESSAGE_PREFIX = "DEMO — FALL ALERT: "
 SPOKEN_PREFIX = "Emergency alert, demo."
@@ -40,11 +43,30 @@ _run = subprocess.run
 _sleep = time.sleep
 
 
+_wav_cache: dict[str, bytes] = {}
+
+
+def _prepare_default(text: str) -> None:
+    """Synthesise the summary once, before dialling, normalised to PEAK (Kokoro peaks near 0.3)."""
+    if text in _wav_cache:
+        return
+    import numpy as np
+    from .tts import from_wav, synthesize, to_wav
+    audio, sr = from_wav(synthesize(text))
+    peak = float(np.abs(audio).max()) if len(audio) else 0.0
+    if peak > 0:
+        audio = audio * (PEAK / peak)
+    _wav_cache.clear()
+    _wav_cache[text] = to_wav(audio, sr)
+
+
 def _speak_default(text: str) -> None:
-    from .tts import play_on_device, synthesize
-    play_on_device(synthesize(text), SPEAK_DEVICE)
+    from .tts import play_on_device
+    _prepare(text)
+    play_on_device(_wav_cache[text], SPEAK_DEVICE)
 
 
+_prepare = _prepare_default
 _speak = _speak_default
 
 
@@ -222,7 +244,8 @@ def end_call() -> None:
         _osascript(END_CALL, timeout=10)
 
 
-def call_emergency_line(summary: str, allowed: list[str] | None = None) -> dict:
+def call_emergency_line(summary: str, allowed: list[str] | None = None, reads: int | None = None,
+                        pickup_wait: float | None = None, log=None) -> dict:
     """Message, then FaceTime audio call reading the summary. Raises RefusedNumber only (nothing sent)."""
     number = demo_target(allowed)          # raises before anything is sent
     result = {"message": "failed", "call": "failed"}
@@ -235,6 +258,11 @@ def call_emergency_line(summary: str, allowed: list[str] | None = None) -> dict:
     except Exception as e:
         result["message_error"] = _err(e)
     bus.publish("call", {"channel": "message", "status": result["message"]})
+    if not _dry():
+        try:                                # ready before dialling: the first reading starts at once
+            _prepare(spoken_text(summary))
+        except Exception as e:
+            result["speak_error"] = _err(e)
 
     prev_input = None
     if not _dry():                          # the call's microphone must be BlackHole (our voice)
@@ -251,14 +279,19 @@ def call_emergency_line(summary: str, allowed: list[str] | None = None) -> dict:
 
     try:
         if result["call"] == "placed":
-            _sleep(PICKUP_WAIT_S)
+            t_placed = time.time()
+            _sleep(PICKUP_WAIT_S if pickup_wait is None else pickup_wait)
             bus.publish("call", {"channel": "facetime", "status": "speaking"})
             try:
                 text = spoken_text(summary)
                 if not _dry():
-                    _speak(text)
-                    _sleep(REPEAT_GAP_S)
-                    _speak(text)
+                    n = CALL_READS if reads is None else reads
+                    for i in range(max(1, n)):
+                        if log:
+                            log(f"reading {i + 1}/{n} at +{time.time() - t_placed:.0f} s after dialing")
+                        _speak(text)
+                        if i < n - 1:
+                            _sleep(REPEAT_GAP_S)
                 bus.publish("call", {"channel": "facetime", "status": "spoken"})
             except Exception as e:
                 result["speak_error"] = _err(e)
@@ -283,13 +316,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Send the DEMO alert and call the demo line once (B24).")
     ap.add_argument("--summary", default="Margaret, 87, has fallen at home and says she cannot get up.")
     ap.add_argument("--check-only", action="store_true", help="only check the configured number")
+    ap.add_argument("--reads", type=int, default=None, help=f"times the summary is read (default {CALL_READS})")
+    ap.add_argument("--pickup-wait", type=float, default=None, help=f"seconds before the first reading (default {PICKUP_WAIT_S:.0f})")
     ap.add_argument("--hang-up-after", type=float, default=30.0,
                     help="seconds after the summary before hanging up (0 = leave the call open)")
     a = ap.parse_args()
     n = demo_target()
     print(f"demo line OK ({n[:3]}…{n[-2:]}), dry run: {_dry()}")
     if not a.check_only:
-        out = call_emergency_line(a.summary)
+        out = call_emergency_line(a.summary, reads=a.reads, pickup_wait=a.pickup_wait, log=print)
         print(out)
         if a.hang_up_after > 0:
             _sleep(a.hang_up_after)
