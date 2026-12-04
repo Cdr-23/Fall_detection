@@ -1,6 +1,11 @@
-"""Start the server over HTTPS (the iPhone only allows camera and microphone on HTTPS).
+"""Start the server.
 
-    cd project2 && ../.venv/bin/python -m fallagent
+    cd project2 && ../.venv/bin/python -m fallagent --app   # for the FallCam iPhone app (plain local
+                                                            # network, no certificate): port 8765
+    cd project2 && ../.venv/bin/python -m fallagent         # HTTPS, for the iPhone web page
+
+The iPhone web page needs HTTPS (Safari only allows camera and microphone there); the native app
+(project2/ios/FallCam) does not, so --app is the simple path for the demo.
 
 A local certificate is made with mkcert for this Mac's addresses (project2/runtime/certs/). Install
 mkcert's root certificate on the iPhone once: AirDrop `mkcert -CAROOT`/rootCA.pem to the phone,
@@ -38,8 +43,16 @@ def ensure_cert() -> tuple[str, str]:
 
 
 def main():
-    cert, key = ensure_cert()
+    import sys
     ips = [n for n in local_names() if n[0].isdigit() and n != "127.0.0.1"]
+    if "--app" in sys.argv:
+        port = 8765
+        for ip in ips:
+            print(f"FallCam app: server address {ip}:{port}", flush=True)
+        print(f"Console: http://localhost:{port}/console", flush=True)
+        uvicorn.run("fallagent.server:app", host="0.0.0.0", port=port, log_level="warning")
+        return
+    cert, key = ensure_cert()
     for ip in ips:
         print(f"iPhone:  https://{ip}:{config.SERVER_PORT}/phone", flush=True)
     print(f"Console: https://localhost:{config.SERVER_PORT}/console", flush=True)
