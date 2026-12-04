@@ -6,3 +6,6 @@ __pycache__/
 .ipynb_checkpoints/
 !models/*.pt
 results/demo/
+project2/.env
+project2/runtime/
+project2/models/

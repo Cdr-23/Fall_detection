@@ -1,5 +1,7 @@
 # CLAUDE.md — Détection de chutes par squelette 2D (15.071 Projet 1)
 
+> **Projet 2 (branche `project2`) : lire [`project2/CLAUDE.md`](project2/CLAUDE.md) et lancer Claude Code depuis `project2/`.** Ce fichier-ci décrit le Projet 1, terminé ; son modèle de chute est réutilisé tel quel.
+
 > Brouillon de travail. Rendu : vendredi 20 novembre 2026.
 > Langue de travail : français. Code, commentaires et README : anglais.
 
