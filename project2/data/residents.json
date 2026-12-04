@@ -1,0 +1,47 @@
+{
+  "_comment": "FICTIONAL residents for the demo and the simulator. No real person, no phone number: the emergency line is EMERGENCY_DEMO_NUMBERS in project2/.env.",
+  "residents": [
+    {
+      "id": "margaret",
+      "name": "Margaret",
+      "age": 87,
+      "conditions": ["osteoporosis"],
+      "medications": ["anticoagulant"],
+      "lives_alone": true,
+      "hearing_aid": true,
+      "mobility": "walks with a cane indoors",
+      "contacts": [
+        {"name": "Anne", "relation": "daughter", "availability": "works during the day, 30 min away"}
+      ],
+      "emergency_line": "demo number"
+    },
+    {
+      "id": "henri",
+      "name": "Henri",
+      "age": 79,
+      "conditions": ["type 2 diabetes", "knee replacement"],
+      "medications": ["metformin"],
+      "lives_alone": true,
+      "hearing_aid": false,
+      "mobility": "independent, gardens every day",
+      "contacts": [
+        {"name": "Paul", "relation": "neighbour", "availability": "retired, usually at home"}
+      ],
+      "emergency_line": "demo number"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa",
+      "age": 83,
+      "conditions": ["mild cognitive impairment", "heart failure"],
+      "medications": ["diuretic", "beta blocker"],
+      "lives_alone": true,
+      "hearing_aid": false,
+      "mobility": "walker outside, slow indoors",
+      "contacts": [
+        {"name": "Luis", "relation": "son", "availability": "lives abroad, often unreachable"}
+      ],
+      "emergency_line": "demo number"
+    }
+  ]
+}
