@@ -24,7 +24,7 @@
 |---|---|
 | Aristote | **Fait :** classifieur entraîné ; répétition complète sur son Mac (« I can't get up » → appel 12 s après l'alerte) ; vrai message + vrai appel reçus. **Reste :** BlackHole installé pour que la voix passe dans l'appel ; **critère : l'appel sonne et la phrase du résumé s'entend** (un essai réussi suffit, pas de série de tests) ; éval §7.2 (le jeu de 150 phrases est complet, à lancer **une fois**) ; test du silence dans une pièce sans voix ni musique |
 | Alain | **Fait :** évals §7.3 et §7.4, JSON valides, impact. **Reste :** relire ses chiffres dans les slides ; expliquer le cas T12 (vraie chute fermée en simulation quand image et voix se trompent ensemble) |
-| Cosme | **Fait :** éval visuelle URFD + GMDCSA-24 ; app iPhone FallCam ; 50 phrases de test. **Reste :** installer FallCam sur l'iPhone caméra (à partir du samedi 5) et un essai réel avec le Mac d'Aristote ; fournir **une** vidéo de chute (`data/own/`) : plan B et une ligne de résultat de bout en bout (§7.5) ; README final |
+| Cosme | **Fait :** éval visuelle URFD + GMDCSA-24 ; app iPhone FallCam ; 50 phrases de test. **Reste :** installer FallCam sur l'iPhone caméra (à partir du samedi 5) et un essai réel avec le Mac d'Aristote ; README final. **Fait :** vidéo de chute `data/own/fall-02.mov` (à AirDrop à Aristote pour le plan B) et éval §7.5 : alerte 1,2 s après le début de la chute, appel 17 s après (`results/p2_e2e.md`) |
 | 4e membre + tous | Slides ; 3 répétitions sur le Mac d'Aristote, la meilleure enregistrée = vidéo de 2 min ; plus de tournage de vidéos d'activités normales |
 
 ### 0.1 Le produit

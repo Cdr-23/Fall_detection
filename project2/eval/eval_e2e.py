@@ -73,6 +73,8 @@ async def run_clip(pipe: Pipeline, path: Path, answer: str, speed: float) -> dic
         if (i - 1) % step:
             continue
         t = (i - 1) / fps
+        if img.shape[1] > 640:                       # the phone app sends 640-px-wide images
+            img = cv2.resize(img, (640, round(img.shape[0] * 640 / img.shape[1])))
         await asyncio.to_thread(pipe.process, t, encode_jpeg(img, 80), img)
         if speed > 0:
             await asyncio.sleep(max(0, t / speed - (time.time() - t_start)))
@@ -82,7 +84,8 @@ async def run_clip(pipe: Pipeline, path: Path, answer: str, speed: float) -> dic
     call_wall = None
     while not q.empty():
         e = q.get_nowait()
-        if e["type"] == "call" and call_wall is None and e.get("channel") in ("message", "facetime"):
+        if (e["type"] == "call" and call_wall is None and e.get("channel") in ("message", "facetime")
+                and not str(e.get("status", "")).startswith("FAILED")):
             call_wall = e["ts"]
     bus.unsubscribe(q)
     a, out = done.get("alert"), done.get("outcome")

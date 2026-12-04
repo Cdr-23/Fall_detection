@@ -55,7 +55,8 @@ and the person's answer can be typed. Tests: `pytest project2/tests -q`.
 | Visual check on 95 confirmed alerts (URFD 27 falls + 7 false alerts; GMDCSA-24 52 + 9) | Safe but not discriminating: on real images it says "fall" to all 95 (0 falls missed, 0 false alerts closed); blurred or skeleton-only images give mostly "uncertain" (65-97 %). In 285 answers it never said "not a fall": a person lying down is seen as fallen | `p2_visual.md` |
 | Whole system, replayed URFD fall, real agent | profile and memory read, question asked, answer heard, guardrail call: ~26 s from alert to call (voice on the Mac, no phone) | console / `incident.py` |
 | Memory with every model loaded (pose, Gemma, Whisper, Kokoro) | 18 % free on the 8 GB M1 | — |
-| Classifier, agent, memory, end to end | *to come* | `p2_visual.md`, `p2_classifier.md`, `p2_agent.md`, `p2_memory.md`, `p2_e2e.md` |
+| End to end on one fall filmed by the team (4K, whole body in view) | alert 1.2 s after the fall starts, emergency line called 17 s after it (Cosme's M1, call in dry-run); one clip: a demonstration, not a measure | `p2_e2e.md` |
+| Classifier, agent, memory | see the team's reports | `p2_visual.md`, `p2_classifier.md`, `p2_agent.md`, `p2_memory.md`, `p2_e2e.md` |
 
 ## Limits
 

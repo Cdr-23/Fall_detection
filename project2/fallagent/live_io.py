@@ -165,7 +165,12 @@ class LiveIO:
             bus.publish("call", {"channel": "facetime", "status": "SIMULATED (voice/call.py not installed)",
                                  "summary": summary})
             return {"message": "failed", "call": "failed", "simulated": True}
-        return await asyncio.to_thread(call, summary)
+        try:
+            return await asyncio.to_thread(call, summary)
+        except Exception as e:                       # e.g. no allow-listed number in .env
+            bus.publish("call", {"channel": "facetime", "status": f"FAILED: {type(e).__name__}: {e}"[:160],
+                                 "summary": summary})
+            return {"message": "failed", "call": "failed", "error": type(e).__name__}
 
 
 def _arm_raised(r: dict, min_conf: float = 0.3) -> bool:
