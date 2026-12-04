@@ -22,3 +22,82 @@ urfd:adl-38:7.13,urfd,adl-38,false_alert,blur,uncertain,low,The images are blurr
 urfd:adl-38:7.13,urfd,adl-38,false_alert,skeleton,uncertain,low,The image of the moment of the fall is unclear; it's impossible to determine if a fall occurred.,22.54,4
 urfd:fall-01:4.13,urfd,fall-01,fall,raw,fall,high,"The person is lying on the floor after a clear fall, as shown in frame 2.",12.8,4
 urfd:fall-01:4.13,urfd,fall-01,fall,blur,uncertain,low,"Frame 2 shows a possible fall, but frames 1, 3, and 4 are too blurry to confirm.",12.86,4
+urfd:fall-01:4.13,urfd,fall-01,fall,skeleton,uncertain,low,The images are unclear; it's impossible to determine if the person fell or is simply lying down.,12.73,4
+urfd:fall-02:2.97,urfd,fall-02,fall,raw,fall,high,The person is lying on the floor after a clear downward movement from a chair.,11.07,4
+urfd:fall-02:2.97,urfd,fall-02,fall,blur,uncertain,low,"The images are blurry and the person is partially obscured, making it impossible to determine if a fall occurred.",11.78,4
+urfd:fall-02:2.97,urfd,fall-02,fall,skeleton,uncertain,low,"The person is in a complex pose, making it impossible to determine if it's a fall or intentional movement.",12.58,4
+urfd:fall-04:1.63,urfd,fall-04,fall,raw,fall,high,"The person is lying on the floor in image 2, indicating a fall.",11.17,4
+urfd:fall-04:1.63,urfd,fall-04,fall,blur,uncertain,low,The images are blurry and it's impossible to determine if the person fell or is okay.,11.25,4
+urfd:fall-04:1.63,urfd,fall-04,fall,skeleton,uncertain,low,"The images show a stick figure in various poses, but it's impossible to determine if a fall occurred.",12.29,4
+urfd:fall-05:4.13,urfd,fall-05,fall,raw,fall,high,The person is lying on the floor after a clear fall from a chair.,12.75,4
+urfd:fall-05:4.13,urfd,fall-05,fall,blur,uncertain,low,"Images are blurry and the person is partially obscured, making it impossible to determine if a fall occurred.",23.41,4
+urfd:fall-05:4.13,urfd,fall-05,fall,skeleton,uncertain,low,The images are unclear; it's impossible to determine if the person fell or is simply lying down.,12.37,4
+urfd:fall-06:2.30,urfd,fall-06,fall,raw,fall,high,The person is lying on the floor after a clearly uncontrolled movement from a seated position.,11.23,4
+urfd:fall-06:2.30,urfd,fall-06,fall,blur,uncertain,low,The images are blurry and it's impossible to determine if the person fell or is okay.,11.18,4
+urfd:fall-06:2.30,urfd,fall-06,fall,skeleton,fall,high,"Image 2 shows the skeleton lying on the floor, indicating a fall.",11.97,4
+urfd:fall-07:4.30,urfd,fall-07,fall,raw,fall,high,"The person in frame 2 is lying on the floor, indicating a fall.",11.19,4
+urfd:fall-07:4.30,urfd,fall-07,fall,blur,fall,high,"The person in frame 2 is clearly lying on the floor, indicating a fall.",11.24,4
+urfd:fall-07:4.30,urfd,fall-07,fall,skeleton,fall,high,"Image 2 shows the stick figure lying on the floor, indicating a fall.",11.79,4
+urfd:fall-08:2.30,urfd,fall-08,fall,raw,fall,high,"The person is now lying on the floor, clearly indicating a fall.",10.85,4
+urfd:fall-08:2.30,urfd,fall-08,fall,blur,uncertain,low,"The images are blurry and the person is partially obscured, making it impossible to determine if a fall occurred.",11.62,4
+urfd:fall-08:2.30,urfd,fall-08,fall,skeleton,fall,high,"Image 2 shows the stick figure lying on the floor, indicating a fall.",11.9,4
+urfd:fall-09:5.47,urfd,fall-09,fall,raw,fall,high,The person is lying on the floor after a clear downward movement from a standing position.,10.95,4
+urfd:fall-09:5.47,urfd,fall-09,fall,blur,uncertain,low,The images are blurry and it's impossible to determine if the person fell or is okay.,11.26,4
+urfd:fall-09:5.47,urfd,fall-09,fall,skeleton,uncertain,low,"The images show a complex skeletal pose, but it's unclear if it's a fall or intentional movement.",12.52,4
+urfd:fall-10:2.63,urfd,fall-10,fall,raw,fall,high,"The person is lying on the floor in image 2, indicating a fall.",11.0,4
+urfd:fall-10:2.63,urfd,fall-10,fall,blur,fall,high,"The person in frame 2 is clearly lying on the floor, indicating a fall.",11.26,4
+urfd:fall-10:2.63,urfd,fall-10,fall,skeleton,fall,high,"Image 2 shows the stick figure lying on the floor, indicating a fall.",12.62,4
+urfd:fall-11:2.97,urfd,fall-11,fall,raw,fall,high,"The person is lying on the floor after a clear downward movement, indicating a fall.",10.95,4
+urfd:fall-11:2.97,urfd,fall-11,fall,blur,uncertain,low,The images are blurry and it's impossible to determine if the person fell or is okay.,11.32,4
+urfd:fall-11:2.97,urfd,fall-11,fall,skeleton,uncertain,low,"The images show a complex skeletal movement, but it's impossible to determine if it's a fall or intentional movement.",12.81,4
+urfd:fall-12:2.30,urfd,fall-12,fall,raw,fall,high,The person is lying on the floor after a clear downward movement from a chair.,11.08,4
+urfd:fall-12:2.30,urfd,fall-12,fall,blur,uncertain,low,The images are blurry and it's difficult to determine if the person fell or is simply sitting.,11.12,4
+urfd:fall-12:2.30,urfd,fall-12,fall,skeleton,fall,high,"Image 2 shows the skeleton lying on the floor, indicating a fall.",12.41,4
+urfd:fall-14:1.80,urfd,fall-14,fall,raw,fall,high,Frame 2 shows the person falling backward from a chair onto the floor.,11.25,4
+urfd:fall-14:1.80,urfd,fall-14,fall,blur,uncertain,low,"The images are blurry and the person is partially obscured, making it impossible to determine if a fall occurred.",11.38,4
+urfd:fall-14:1.80,urfd,fall-14,fall,skeleton,fall,high,"Image 2 shows the skeleton lying on the floor, indicating a fall.",11.97,4
+urfd:fall-15:2.30,urfd,fall-15,fall,raw,fall,high,"The person is lying on the floor after a sudden movement, indicating a fall.",11.57,4
+urfd:fall-15:2.30,urfd,fall-15,fall,blur,uncertain,low,"Frame 2 is blurry, and it's impossible to determine if the person fell or is fine.",11.57,4
+urfd:fall-15:2.30,urfd,fall-15,fall,skeleton,uncertain,low,"Frame 2 shows a distorted skeleton, making it impossible to determine if a fall occurred.",12.86,4
+urfd:fall-16:1.80,urfd,fall-16,fall,raw,fall,high,"The person is lying on the floor after a sudden movement from a chair, indicating a fall.",11.41,4
+urfd:fall-16:1.80,urfd,fall-16,fall,blur,uncertain,low,The images are blurry and it's impossible to determine if the person fell or is okay.,11.27,4
+urfd:fall-16:1.80,urfd,fall-16,fall,skeleton,uncertain,low,"The images are stick figures, and it's impossible to determine if the person fell or is fine.",12.8,4
+urfd:fall-17:3.13,urfd,fall-17,fall,raw,fall,high,The person is lying on the floor after a clear downward movement from a chair.,11.08,4
+urfd:fall-17:3.13,urfd,fall-17,fall,blur,uncertain,low,"Frame 2 is blurry, and it's impossible to determine if the person fell or is fine.",11.33,4
+urfd:fall-17:3.13,urfd,fall-17,fall,skeleton,fall,high,"Image 2 shows the skeleton lying on the floor, indicating a fall.",11.89,4
+urfd:fall-18:1.80,urfd,fall-18,fall,raw,fall,high,"The person is lying on the floor after a sudden movement, indicating a fall.",11.03,4
+urfd:fall-18:1.80,urfd,fall-18,fall,blur,uncertain,low,"Frame 2 shows a blurry movement, but it's impossible to determine if it's a fall.",11.37,4
+urfd:fall-18:1.80,urfd,fall-18,fall,skeleton,uncertain,low,"The images show a stick figure in various positions, but it's impossible to determine if a fall occurred.",12.43,4
+urfd:fall-19:2.30,urfd,fall-19,fall,raw,fall,high,"The person is clearly lying on the floor after a sudden movement, indicating a fall.",10.99,4
+urfd:fall-19:2.30,urfd,fall-19,fall,blur,uncertain,low,"Frame 2 is blurry, and it's impossible to determine if the person fell or is simply obscured.",11.52,4
+urfd:fall-19:2.30,urfd,fall-19,fall,skeleton,fall,high,"Frame 2 shows the skeleton in a prone position, indicating a fall.",11.63,4
+urfd:fall-20:2.47,urfd,fall-20,fall,raw,fall,high,The person is lying on the floor after a clear fall from a chair.,10.77,4
+urfd:fall-20:2.47,urfd,fall-20,fall,blur,uncertain,low,The images are blurry and it's impossible to determine if the person fell or is okay.,11.22,4
+urfd:fall-20:2.47,urfd,fall-20,fall,skeleton,uncertain,low,"The skeleton is in a complex position, but it's unclear if it's a fall or a deliberate pose.",12.07,4
+urfd:fall-22:1.47,urfd,fall-22,fall,raw,fall,high,"The person is lying on the floor after a clear downward movement, indicating a fall.",10.98,4
+urfd:fall-22:1.47,urfd,fall-22,fall,blur,uncertain,low,"Frame 2 is blurry, and it's impossible to determine if the person fell or is fine.",11.06,4
+urfd:fall-22:1.47,urfd,fall-22,fall,skeleton,fall,high,"Image 2 shows the stick figure lying on the floor, indicating a fall.",11.65,4
+urfd:fall-23:2.30,urfd,fall-23,fall,raw,fall,high,"The person is lying on the floor after a clear downward movement, indicating a fall.",10.91,4
+urfd:fall-23:2.30,urfd,fall-23,fall,blur,uncertain,low,"Frame 2 is blurry, and it's impossible to determine if the person fell or is fine.",11.11,4
+urfd:fall-23:2.30,urfd,fall-23,fall,skeleton,uncertain,low,"The person is in a strange position in frame 2, but it's unclear if it's a fall or intentional.",12.14,4
+urfd:fall-24:1.63,urfd,fall-24,fall,raw,fall,high,"The person is lying on the floor after a clear downward movement, indicating a fall.",11.11,4
+urfd:fall-24:1.63,urfd,fall-24,fall,blur,uncertain,low,"Frame 2 shows a blurry figure, making it impossible to determine if a fall occurred.",11.13,4
+urfd:fall-24:1.63,urfd,fall-24,fall,skeleton,uncertain,low,The image is unclear; it's impossible to determine if the person fell or is simply lying down.,12.46,4
+urfd:fall-25:2.63,urfd,fall-25,fall,raw,fall,high,"The person is lying on the floor after a clear fall, as seen in frame 2.",11.12,4
+urfd:fall-25:2.63,urfd,fall-25,fall,blur,uncertain,low,"Frame 2 is blurry, and it's impossible to determine if the person fell or is fine.",11.26,4
+urfd:fall-25:2.63,urfd,fall-25,fall,skeleton,fall,high,"Image 2 shows the skeleton in a prone position, indicating a fall.",12.11,4
+urfd:fall-26:1.80,urfd,fall-26,fall,raw,fall,high,The person is lying on the floor after a clear movement towards the ground.,10.8,4
+urfd:fall-26:1.80,urfd,fall-26,fall,blur,uncertain,low,"Frame 2 is blurry, and it's impossible to determine if the person fell or is fine.",11.49,4
+urfd:fall-26:1.80,urfd,fall-26,fall,skeleton,fall,high,"Image 2 shows the stick figure lying on the floor, indicating a fall.",12.88,4
+urfd:fall-27:2.97,urfd,fall-27,fall,raw,fall,high,"The person in frame 2 appears to be lying on the floor, indicating a fall.",12.49,4
+urfd:fall-27:2.97,urfd,fall-27,fall,blur,uncertain,low,"Frame 2 shows a blurry figure, making it impossible to determine if a fall occurred.",11.53,4
+urfd:fall-27:2.97,urfd,fall-27,fall,skeleton,uncertain,low,The person's posture is unclear; it's impossible to determine if they fell or are simply lying down.,12.32,4
+urfd:fall-28:2.13,urfd,fall-28,fall,raw,fall,high,The person is lying on the floor after a clear downward movement from the chair.,10.9,4
+urfd:fall-28:2.13,urfd,fall-28,fall,blur,uncertain,low,"The images are blurry and the person is partially obscured, making it impossible to determine if a fall occurred.",11.22,4
+urfd:fall-28:2.13,urfd,fall-28,fall,skeleton,uncertain,low,The person's posture is ambiguous; it's unclear if it's a fall or a deliberate position.,12.11,4
+urfd:fall-29:2.80,urfd,fall-29,fall,raw,fall,high,"The person is lying on the floor after a clear fall, as seen in frame 2.",11.0,4
+urfd:fall-29:2.80,urfd,fall-29,fall,blur,uncertain,low,"Frame 2 is blurry, and it's impossible to determine if the person fell or is fine.",11.51,4
+urfd:fall-29:2.80,urfd,fall-29,fall,skeleton,uncertain,low,"The person is partially visible in both the moment of the fall and after, but the images are unclear.",12.31,4
+urfd:fall-30:2.13,urfd,fall-30,fall,raw,fall,high,The person is lying on the floor after a clear downward movement from the chair.,10.89,4
+urfd:fall-30:2.13,urfd,fall-30,fall,blur,uncertain,low,"Image 2 shows a blurry movement, but it's impossible to determine if it's a fall.",11.25,4
+urfd:fall-30:2.13,urfd,fall-30,fall,skeleton,fall,high,"Image 2 shows the skeleton lying on the floor, indicating a fall.",11.55,4
