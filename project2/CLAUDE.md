@@ -110,6 +110,13 @@ KEEP_INCIDENT_MEDIA=0
 SERVER_PORT=8443
 ```
 
+**Mesuré sur le Mac de démo le 4/12 (`results/p2_model_choice.md`) — à respecter :**
+- `qwen2.5vl:3b` **ne se charge pas** dans Ollama 0.40 (architecture inconnue) : le modèle est **`gemma3:4b`** (2,8 Go chargé), pour la vérification visuelle **et** l'agent. Ne pas télécharger `qwen2.5vl:3b`.
+- Vérification visuelle : les 4 images partent en **une seule mosaïque 2×2** (sinon ~8 s par image) : **~11,5 s**.
+- **Un tour d'agent (texte, JSON court) coûte ~6,5 s.** Conséquence pour Aristote : le chemin rapide doit être tenu par le code. Dès l'alerte, `look_again` et la première question (`speak` puis `listen`) partent **en parallèle**, sans attendre un tour de LLM ; un `needs_help` entendu déclenche l'appel **directement par les garde-fous** (§6, règle 2). Le LLM prend la main pour les cas ambigus (silence, réponse confuse, verdict incertain, mémoire), où il a le temps.
+- Avec Gemma chargé, il reste ~16 % de mémoire libre : Whisper `base.en` et Kokoro, pas plus gros.
+- Le flux en direct reproduit le Projet 1 si l'échelle du corps est **étalonnée** (`results/p2_stream_parity.md` : 26/30 chutes et 8 fausses alertes confirmées sur URFD, contre 27/30 et 7 hors ligne) ; à froid, 13 fausses alertes. D'où un bouton **Calibrate** (la personne reste debout 5 s à l'installation), et en démo le présentateur reste debout avant de tomber.
+
 **Budget mémoire visé (8 Go)** : macOS + navigateur + Python ~3,5 Go ; modèle multimodal 4 bits ~3 Go ; Whisper `base.en` ~0,3 Go ; Kokoro ~0,4 Go ; YOLO + boosting ~0,2 Go ; classifieur + VAD ~0,1 Go. **Un seul modèle multimodal** sert à la fois à la vérification visuelle et à l'agent. Rien d'autre de gros ne doit être chargé.
 
 ---
