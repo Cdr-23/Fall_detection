@@ -209,7 +209,8 @@ async def run_scenario(sc: dict, policy, store: Store | None = None, timed: bool
     q = bus.subscribe()
     try:
         out = await harness.run_incident(CandidateAlert(alert_id, 0.0, 0.0), io, llm=pol, store=store,
-                                         resident_id=sc["resident"], clock=clock, trace=trace)
+                                         resident_id=sc["resident"], clock=clock, trace=trace,
+                                         note_after_close=False)
     finally:
         bus.unsubscribe(q)
     events = store.events(alert_id)
