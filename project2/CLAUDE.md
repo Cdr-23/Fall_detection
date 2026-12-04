@@ -13,10 +13,11 @@
 
 **Intégré dans `project2` et testé (69 tests verts) :** perception, flux, vérification visuelle, serveur, page iPhone, console (Cosme) ; voix, classifieur (scripts), appel (Aristote) ; agent : harness, garde-fous, outils, mémoires, profils, journal (Alain). Une chute URFD rejouée passe par le **vrai agent** jusqu'à l'appel en ~26 s (sans iPhone ; la voix sort sur le Mac). Avec tous les modèles chargés, il reste 18 % de mémoire libre sur le M1.
 
-**Résultat qui change la démo (`results/p2_visual.md`) :** sur les 34 alertes confirmées d'URFD, Gemma 3 4B dit « fall » à **toutes** sur les images réelles (27 vraies chutes et 7 fausses alertes) ; floutées ou en squelette, il répond surtout « incertain ». Sûr (aucune chute manquée) mais **il ne ferme aucune fausse alerte** : une personne allongée est vue comme tombée. Donc :
+**Résultat qui change la démo (`results/p2_visual.md`) :** sur les **95** alertes confirmées (URFD : 27 chutes + 7 fausses alertes ; GMDCSA-24 : 52 + 9), Gemma 3 4B dit « fall » à **toutes** sur les images réelles ; floutées ou en squelette, il répond surtout « incertain » (65 à 97 %). Sur 285 réponses, il n'a **jamais** dit « not_fall ». Sûr (aucune chute manquée) mais **il ne ferme aucune fausse alerte** : une personne allongée est vue comme tombée. Donc :
 - le contre-exemple « s'allonger sur le canapé → classé sans suite » risque d'échouer. **Le tester sur une vidéo de l'équipe** (le canapé visible aide peut-être). S'il échoue, le contre-exemple de la démo devient **« se pencher vite pour ramasser un objet »** : la confirmation au sol ne se déclenche pas, aucune alerte (c'est la force du Projet 1), et on le dit ;
 - on ne retouche pas le prompt sur ces alertes (ce serait régler sur le test). Une amélioration se règle sur les vidéos de l'équipe, puis se remesure sur GMDCSA-24 ;
-- dans les slides : le modèle de vision local est prudent et sûr, mais ne distingue pas un coucher volontaire d'une chute ; c'est la voix de la personne qui permet de fermer.
+- dans les slides : le modèle de vision local est prudent et sûr, mais ne distingue pas un coucher volontaire d'une chute ;
+- **décision d'équipe à prendre :** avec la règle 1 telle quelle (image `not_fall` **et** réponse `ok`), le système ne peut en pratique **jamais** classer une alerte sans suite : toute alerte confirmée finit par un appel, et la valeur de l'agent devient la **vitesse** et une **alerte qualifiée** (transcription, profil, images) pour l'opérateur. Assouplir la règle (par ex. image `uncertain` + réponse `ok` claire) augmenterait le risque de fermer une vraie chute et se déciderait sur ces mêmes alertes, donc ce serait régler sur le test. Recommandation : garder la règle, et le dire.
 
 **Reste à faire :**
 | Qui | Quoi |
