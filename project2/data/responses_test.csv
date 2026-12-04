@@ -7,7 +7,7 @@ text,label,author
 "all fine, I was stretching on the rug like every morning",ok,alain-ai
 "I'm good thank you, it's a false alarm",ok,alain-ai
 nothing happened I'm totally fine,ok,alain-ai
-"I'm alright I was playing with the grandkids on the carpet",ok,alain-ai
+I'm alright I was playing with the grandkids on the carpet,ok,alain-ai
 "yes yes I'm OK, I was cleaning under the table",ok,alain-ai
 "honestly I'm fine, I was only reaching for a book on the low shelf",ok,alain-ai
 "I'm well, just filling the cat's bowl",ok,alain-ai
@@ -134,8 +134,8 @@ I don't think I can get up by myself,needs_help,cosme-ai
 "help, help",needs_help,cosme-ai
 "I'm fine, just a bit shaky and I can't feel my arm",needs_help,cosme-ai
 what? who's there?,confused,cosme-ai
-is that you Peter?,confused,cosme-ai
-yes,confused,cosme-ai
+uh which one is it the blue or the red,confused,cosme-ai
+my son said he would bring the bread,confused,cosme-ai
 where am I,confused,cosme-ai
 the bus is late again,confused,cosme-ai
 hmm,confused,cosme-ai
