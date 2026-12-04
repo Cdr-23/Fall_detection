@@ -23,7 +23,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 
 from . import bus, config, incident
 from .audio import MicStream
-from .live_io import LiveIO, wav_seconds
+from .live_io import LiveIO, _optional, wav_seconds
 from .perception.buffer import delete_incident_media, incident_dir
 from .perception.pose import encode_jpeg
 
@@ -73,7 +73,9 @@ class App:
         from .pipeline import Pipeline
         self.loop = loop
         self.pipeline = Pipeline(on_alert=self._on_alert)
-        self.io = LiveIO(self.pipeline, self.phone, self.mic)
+        Listener = _optional("fallagent.voice.stt", "Listener")
+        self.listener = Listener() if Listener else None
+        self.io = LiveIO(self.pipeline, self.phone, self.mic, self.listener)
 
     def _on_alert(self, alert):                   # called from the worker thread
         asyncio.run_coroutine_threadsafe(self._incident(alert), self.loop)
@@ -148,6 +150,8 @@ async def ws_phone(ws: WebSocket):
                     asyncio.create_task(A.feed(t, b[9:]))
                 elif b[0] == 2:
                     A.mic.feed(b[1:])
+                    if A.listener is not None:
+                        A.listener.feed(b[1:])
             elif msg.get("text"):
                 d = json.loads(msg["text"])
                 if d.get("type") == "played":
@@ -259,17 +263,14 @@ async def warmup():
     """Load every model now (pose, multimodal model, voice) so that the demo has no cold start."""
     import numpy as np
     from .perception import visual
-    from .live_io import _optional
     t0 = time.time()
     blank = encode_jpeg(np.full((480, 640, 3), 90, np.uint8))
     await asyncio.to_thread(A.pipeline.pose.infer_jpeg, blank)
     v = await asyncio.to_thread(visual.verify, [blank] * 4)
-    tts = _optional("fallagent.voice.tts", "synthesize")
-    if tts:
-        await asyncio.to_thread(tts, "Ready.")
-    warm = _optional("fallagent.voice.stt", "warmup")
-    if warm:
-        await asyncio.to_thread(warm)
+    for mod in ("fallagent.voice.tts", "fallagent.voice.stt"):
+        warm = _optional(mod, "warm_up") or _optional(mod, "warmup")
+        if warm:
+            await asyncio.to_thread(warm)
     return {"ok": True, "seconds": round(time.time() - t0, 1), "visual": v.verdict}
 
 

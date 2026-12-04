@@ -265,14 +265,13 @@ class AgentIO(Protocol):
 
 | Module (propriétaire) | Fonction | Appelée par | Repli tant qu'elle n'existe pas |
 |---|---|---|---|
-| `fallagent/voice/tts.py` (Alain) | `synthesize(text: str) -> bytes` (WAV) | `LiveIO.speak` (envoyé à l'iPhone) | voix `say` de macOS |
-| `fallagent/voice/stt.py` (Alain) | `async listen(mic: MicStream, seconds: float) -> Heard` | `LiveIO.listen` | réponse tapée dans la console, sinon `no_response` |
-| `fallagent/voice/stt.py` (Alain) | `warmup() -> None` (charge Whisper + VAD) | bouton Warm-up | — |
-| `fallagent/voice/classifier.py` (Alain) | `classify(text: str) -> tuple[str, dict]` | `LiveIO` pour les réponses tapées | `confused` (jamais `ok`) |
-| `fallagent/voice/call.py` (Alain) | `call_emergency_line(summary: str) -> dict` (synchrone, appelée dans un thread) | `LiveIO.call_emergency_line` | appel marqué **SIMULATED** sur la console |
-| `fallagent/agent/harness.py` (Aristote) | `async run_incident(alert: CandidateAlert, io: AgentIO) -> Outcome` | `incident.run` | `incident.fixed_chain` (chaîne fixe qui respecte les garde-fous) |
+| `fallagent/voice/tts.py` (Aristote) | `synthesize(text: str) -> bytes` (WAV) ; `warm_up()` | `LiveIO.speak` (envoyé à l'iPhone) ; bouton Warm-up | voix `say` de macOS |
+| `fallagent/voice/stt.py` (Aristote) | classe `Listener` : `feed(pcm: bytes)` (le serveur lui envoie chaque paquet du micro), `async listen(seconds) -> Heard` ; `warm_up()` | `LiveIO.listen` ; bouton Warm-up | réponse tapée dans la console, sinon `no_response` |
+| `fallagent/voice/classifier.py` (Aristote) | `classify(text: str) -> tuple[str, dict]` | `LiveIO` pour les réponses tapées | `confused` (jamais `ok`) |
+| `fallagent/voice/call.py` (Aristote) | `call_emergency_line(summary: str) -> dict` (synchrone, appelée dans un thread) | `LiveIO.call_emergency_line` | appel marqué **SIMULATED** sur la console |
+| `fallagent/agent/harness.py` (Alain) | `async run_incident(alert: CandidateAlert, io: AgentIO) -> Outcome` | `incident.run` | `incident.fixed_chain` (chaîne fixe qui respecte les garde-fous) |
 
-- **Micro :** `MicStream` (`fallagent/audio.py`) reçoit le PCM 16 kHz int16 de l'iPhone. `await mic.read(seconds, stop_when=f)` renvoie l'audio reçu **après** l'appel (jamais la question du système : l'iPhone coupe son micro pendant qu'il parle) ; `stop_when(audio) -> bool` permet d'arrêter 1,2 s après la fin de la parole.
+- **Micro :** le serveur envoie chaque paquet PCM 16 kHz int16 de l'iPhone à `stt.Listener.feed` (et à `MicStream`, qui sert seulement à savoir si le micro est vivant). L'iPhone coupe son micro pendant qu'il parle : le système ne s'entend jamais lui-même.
 - **Événements :** le harness publie lui-même `agent_step`, `guardrail` et `note` (`bus.publish(type, payload)`) ; `LiveIO` publie déjà `visual`, `speak`, `heard`, `call` ; `incident.run` publie `outcome` et l'état.
 - **Pas de parallélisme caché :** `incident.fixed_chain` montre le chemin rapide attendu (regarder et parler en parallèle, appeler sans attendre l'image si la personne demande de l'aide) : c'est aussi la « politique experte » de référence pour §7.3.
 - **Tester sans iPhone :** `cd project2 && ../.venv/bin/python -m uvicorn fallagent.server:app --port 8765`, puis la console sur `http://localhost:8765/console`, bouton **Replay** sur `data/raw/fall-01-cam0.mp4`, et une réponse tapée dans la console.

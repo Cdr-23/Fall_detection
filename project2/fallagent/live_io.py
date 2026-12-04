@@ -2,7 +2,7 @@
 
 Bricks of the others are used when present, with safe fallbacks until they land:
   voice.tts.synthesize(text) -> WAV bytes            (Alain, B8)   fallback: macOS `say`
-  voice.stt.listen(mic, seconds) -> Heard (async)    (Alain, B9)   fallback: injected text, else no_response
+  voice.stt.Listener().feed(pcm) / await .listen(s)  (B9)          fallback: injected text, else no_response
   voice.classifier.classify(text) -> (cls, probs)    (Alain, B10)  fallback: 'confused' (never 'ok')
   voice.call.call_emergency_line(summary) -> dict    (Alain, B24)  fallback: marked SIMULATED on the console
 Every fallback errs on the safe side: it can only lead to an escalation, never to a closed alert.
@@ -54,8 +54,9 @@ def wav_seconds(wav: bytes) -> float:
 
 
 class LiveIO:
-    def __init__(self, pipeline, phone, mic: MicStream):
+    def __init__(self, pipeline, phone, mic: MicStream, listener=None):
         self.pipeline, self.phone, self.mic = pipeline, phone, mic
+        self.listener = listener                         # voice.stt.Listener, fed by the server
         self.injected: asyncio.Queue = asyncio.Queue()   # typed answers (Replay, tests, demo fallback)
 
     # ------------------------------------------------------------------ seeing
@@ -80,14 +81,14 @@ class LiveIO:
     async def listen(self, seconds: float) -> Heard:
         seconds = float(min(max(seconds, 3), 15))
         t0 = time.time()
-        stt = _optional("fallagent.voice.stt", "listen")
-        if stt is not None and self.mic.alive():
+        if self.listener is not None and self.mic.alive() and self.injected.empty():
             try:
-                h = await stt(self.mic, seconds)
+                h = await self.listener.listen(seconds)
                 bus.publish("heard", to_payload(h))
                 return h
-            except Exception:
-                pass
+            except Exception as e:
+                bus.publish("guardrail", {"rule": "listen_error", "action": "treated as no answer",
+                                          "detail": type(e).__name__})
         try:                                             # typed answer (Replay / no microphone)
             text = await asyncio.wait_for(self.injected.get(), timeout=seconds)
             h = self._classify(text, t0)
