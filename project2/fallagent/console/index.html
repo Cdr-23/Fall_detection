@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fall alert console</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b0d10; --panel:#15181d; --line:#2a2f37; --ink:#eef1f4; --mute:#9aa3ad;
+    --ok:#2fbf71; --alert:#ff4f00; --warn:#ffb020; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font: 18px/1.4 -apple-system, system-ui, sans-serif; }
+  body { display:grid; grid-template-rows: 1fr auto; }
+  main { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap:18px; padding:18px; overflow:hidden; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; min-height:0; }
+  #cam { position:relative; flex:1; display:flex; align-items:center; justify-content:center; background:#000; border-radius:10px; overflow:hidden; }
+  #cam canvas { max-width:100%; max-height:100%; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  #state { font-size:26px; font-weight:700; letter-spacing:.01em; }
+  #state.alert { color:var(--alert); } #state.ok { color:var(--ok); }
+  #timer { font-size:44px; font-weight:700; font-variant-numeric: tabular-nums; }
+  #timer small { font-size:16px; color:var(--mute); font-weight:400; display:block; text-align:right; }
+  h2 { margin:0 0 10px; font-size:20px; color:var(--mute); font-weight:600; }
+  #log { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .l { font-size:24px; line-height:1.3; padding:8px 12px; border-left:4px solid var(--line); animation: in .25s ease-out; }
+  .l small { display:block; font-size:16px; color:var(--mute); }
+  .l.alert { border-color:var(--alert); } .l.ok { border-color:var(--ok); } .l.warn { border-color:var(--warn); }
+  .l.final { font-size:30px; font-weight:700; }
+  @keyframes in { from { opacity:0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .l { animation:none; } }
+  #card { position:fixed; inset:7vh 6vw auto 6vw; background:#1b1f25; border:2px solid var(--alert); border-radius:16px; padding:22px;
+    display:none; box-shadow: 0 20px 60px #000c; max-height:80vh; overflow:auto; }
+  #card.on { display:block; }
+  #card h3 { margin:0 0 6px; font-size:30px; color:var(--alert); }
+  #card .frames { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:8px; margin:14px 0; }
+  #card .frames img { width:100%; border-radius:8px; }
+  #card dl { display:grid; grid-template-columns: 11em minmax(0,1fr); gap:6px 14px; margin:0; font-size:20px; }
+  #card dt { color:var(--mute); }
+  #card button { float:right; }
+  footer { display:flex; gap:10px; align-items:center; padding:10px 18px 14px; border-top:1px solid var(--line); flex-wrap:wrap; }
+  button, select, input { font: 16px inherit; min-height:44px; padding:0 14px; border-radius:10px; border:1px solid var(--line);
+    background:var(--panel); color:var(--ink); }
+  button:hover { border-color:var(--mute); } button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--warn); }
+  #say { flex:1; min-width:14em; }
+  #info { color:var(--mute); font-size:14px; margin-left:auto; }
+</style>
+</head>
+<body>
+<main>
+  <section class="panel">
+    <div id="cam"><canvas id="cv" width="480" height="360"></canvas></div>
+    <div class="row">
+      <div id="state">Connecting…</div>
+      <div id="timer">–<small>since the fall</small></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>What the system is doing</h2>
+    <div id="log"></div>
+  </section>
+</main>
+<div id="card" role="dialog" aria-label="Incident card">
+  <button type="button" id="closecard">Hide</button>
+  <h3 id="cardtitle">Emergency alert</h3>
+  <div class="frames" id="cardframes"></div>
+  <dl id="carddl"></dl>
+</div>
+<footer>
+  <button type="button" id="reset">Reset</button>
+  <button type="button" id="warm">Warm-up</button>
+  <button type="button" id="calib">Calibrate</button>
+  <select id="files" aria-label="Video to replay"></select>
+  <button type="button" id="replay">Replay</button>
+  <input id="say" placeholder="Type the person's answer (replay mode)" aria-label="Typed answer">
+  <button type="button" id="send">Send</button>
+  <span id="info"></span>
+</footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), g = cv.getContext('2d');
+  const EDGES = [[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[0,5],[0,6]];
+  const LABEL = { MONITORING: 'Monitoring', CANDIDATE: 'Possible fall…', CONFIRMED: 'Fall confirmed: person on the floor',
+    INCIDENT: 'Handling the incident', CALLING: 'Calling for help', CLOSED: 'Incident closed' };
+  let state = 'MONITORING', fallWall = null, stopWall = null, card = {}, img = new Image();
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  function line(text, cls = '', sub = '') {
+    const d = document.createElement('div');
+    d.className = 'l ' + cls;
+    d.innerHTML = esc(text) + (sub ? `<small>${esc(sub)}</small>` : '');
+    $('log').append(d); $('log').scrollTop = 1e9;
+  }
+  function setState(s) {
+    state = s;
+    const el = $('state');
+    el.textContent = LABEL[s] || s;
+    el.className = ['CONFIRMED', 'INCIDENT', 'CALLING', 'CANDIDATE'].includes(s) ? 'alert' : (s === 'MONITORING' ? 'ok' : '');
+  }
+  function drawFrame(e) {
+    img.onload = () => {
+      cv.width = e.w; cv.height = e.h;
+      g.drawImage(img, 0, 0);
+      const red = ['CONFIRMED', 'INCIDENT', 'CALLING', 'CANDIDATE'].includes(state);
+      g.strokeStyle = g.fillStyle = red ? '#ff4f00' : '#2fbf71'; g.lineWidth = 4;
+      const k = e.kp || [];
+      for (const [a, b] of EDGES) if (k[a] && k[b] && k[a][2] > .3 && k[b][2] > .3) {
+        g.beginPath(); g.moveTo(k[a][0], k[a][1]); g.lineTo(k[b][0], k[b][1]); g.stroke(); }
+      for (const p of k) if (p[2] > .3) { g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.fill(); }
+    };
+    img.src = 'data:image/jpeg;base64,' + e.jpeg;
+  }
+  function showCard() {
+    $('cardtitle').textContent = card.title || 'Emergency alert';
+    $('cardframes').innerHTML = (card.frames || []).map(u => `<img alt="alert image" src="${esc(u)}">`).join('');
+    const rows = [['Camera check', card.visual], ['Person said', card.heard], ['Decision', card.outcome],
+                  ['Call', card.call], ['Summary', card.summary]].filter(r => r[1]);
+    $('carddl').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+    $('card').classList.add('on');
+  }
+  function fmtTool(e) {
+    const a = e.args || {}, r = e.result || {};
+    const arg = a.text ? `“${a.text}”` : a.summary ? '' : Object.keys(a).length ? JSON.stringify(a) : '';
+    const res = r.verdict ? `${r.verdict} (${r.confidence})` : r.cls ? `${r.cls}${r.transcript ? ' — “' + r.transcript + '”' : ''}` :
+      r.refused ? `refused: missing ${(r.missing || []).join(', ')}` : Object.keys(r).length ? JSON.stringify(r) : '';
+    return [`▸ ${e.tool} ${arg}`.trim() + (res ? ` → ${res}` : ''), e.thought || ''];
+  }
+
+  const on = {
+    frame: drawFrame,
+    state: e => { if (e.state) setState(e.state); if (e.phone) $('info').textContent = 'iPhone ' + e.phone; },
+    alert: e => { fallWall = e.ts - (e.t_confirm - e.t_fall); stopWall = null; card = { frames: e.frames, title: 'Fall detected' };
+      line('Fall detected — person confirmed on the floor', 'alert'); },
+    visual: e => { const t = { fall: 'looks like a fall', not_fall: 'does not look like a fall', uncertain: 'cannot tell' }[e.verdict];
+      card.visual = `${t} (${e.confidence}): ${e.reason}`;
+      line(`Checking the images → ${t} (${e.confidence})`, e.verdict === 'not_fall' ? 'ok' : 'warn', e.reason); },
+    speak: e => line(`🔊 “${e.text}”`),
+    heard: e => { const cls = { ok: 'OK', needs_help: 'NEEDS HELP', confused: 'CONFUSED', no_response: 'NO ANSWER' }[e.cls];
+      card.heard = e.speech ? `“${e.transcript}” → ${cls}` : 'no answer';
+      line(e.speech ? `👂 Heard “${e.transcript}” → ${cls}` : '👂 No answer', e.cls === 'ok' ? 'ok' : 'alert'); },
+    agent_step: e => { const [a, b] = fmtTool(e); line(a, '', b); },
+    guardrail: e => line(`Safety rule: ${e.rule} → ${e.action}`, 'warn', e.detail || ''),
+    call: e => { if (e.channel === 'contact') return line(`Contact ${e.to} notified (simulated)`);
+      card.call = `${e.channel}: ${e.status}`; if (e.summary) card.summary = e.summary;
+      if (['placed', 'sent', 'ringing', 'connected'].includes(e.status) && !stopWall) stopWall = Date.now() / 1000;
+      line(`📞 ${e.channel === 'message' ? 'Message' : 'Calling the emergency line (DEMO)'}: ${e.status}`, 'alert');
+      card.title = 'Emergency line called'; showCard(); },
+    note: e => line(`Memory note (${e.status}): ${e.text}`),
+    outcome: e => { if (!stopWall) stopWall = Date.now() / 1000;
+      const txt = e.kind === 'emergency_called' ? 'Emergency line called' : 'Closed — two independent proofs (image + voice)';
+      card.outcome = `${txt}. ${e.reason}`; line(txt, e.kind === 'emergency_called' ? 'alert final' : 'ok final', e.reason);
+      if (e.kind !== 'emergency_called') { card.title = 'False alarm closed'; } showCard(); },
+  };
+
+  function connect() {
+    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/events`);
+    ws.onmessage = m => { const e = JSON.parse(m.data); (on[e.type] || (() => {}))(e); };
+    ws.onclose = () => { setState('Reconnecting…'); setTimeout(connect, 1000); };
+  }
+  setInterval(() => {
+    if (!fallWall) return;
+    const end = stopWall || Date.now() / 1000;
+    $('timer').firstChild.nodeValue = `${Math.max(0, end - fallWall).toFixed(0)} s`;
+  }, 200);
+
+  const post = async (url, label) => {
+    $('info').textContent = label + '…';
+    try { const r = await fetch(url, { method: 'POST' }); const d = await r.json();
+      $('info').textContent = `${label}: ${r.ok ? 'done' : 'failed'} ${d.seconds ? '(' + d.seconds + ' s)' : ''}${d.error ? ' — ' + d.error : ''}`;
+    } catch (e) { $('info').textContent = label + ' failed'; }
+  };
+  $('reset').onclick = async () => { await post('/api/reset', 'Reset'); $('log').innerHTML = ''; $('card').classList.remove('on');
+    fallWall = stopWall = null; $('timer').firstChild.nodeValue = '–'; };
+  $('warm').onclick = () => post('/api/warmup', 'Warm-up');
+  $('calib').onclick = () => post('/api/calibrate', 'Calibrate');
+  $('replay').onclick = () => { $('log').innerHTML = ''; $('card').classList.remove('on'); fallWall = stopWall = null;
+    post('/api/replay?file=' + encodeURIComponent($('files').value), 'Replay'); };
+  const send = () => { const t = $('say').value.trim(); if (!t) return;
+    fetch('/api/answer?text=' + encodeURIComponent(t), { method: 'POST' }); $('say').value = ''; };
+  $('send').onclick = send; $('say').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+  $('closecard').onclick = () => $('card').classList.remove('on');
+  fetch('/api/replay_files').then(r => r.json()).then(fs => {
+    $('files').innerHTML = fs.map(f => `<option>${esc(f)}</option>`).join(''); });
+  setState('MONITORING');
+  connect();
+}
+</script>
+</body>
+</html>
