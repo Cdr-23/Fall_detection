@@ -24,11 +24,13 @@ def get_profile(resident_id: str | None = None) -> dict:
     return dict(profile)
 
 
-def short_profile(p: dict) -> str:
-    """One line for the agent's state and the journal: 'Margaret, 87, osteoporosis, lives alone'."""
+def short_profile(p: dict, brief: bool = False) -> str:
+    """One line for the agent's state; brief=True for the console journal: 'Margaret, 87, osteoporosis, lives alone'."""
     if not p or "error" in p:
         return "profile unavailable"
     bits = [p["name"], str(p["age"])] + list(p.get("conditions", []))
+    if brief:
+        return ", ".join(bits + (["lives alone"] if p.get("lives_alone") else []))
     if p.get("medications"):
         bits.append("takes " + ", ".join(p["medications"]))
     if p.get("lives_alone"):

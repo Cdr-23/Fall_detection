@@ -18,6 +18,7 @@ from ..contracts import AgentStep, CandidateAlert, Outcome, to_payload
 from . import guardrails, memory
 from .guardrails import Health
 from .llm import parse_step
+from .profiles import short_profile
 from .prompts import SYSTEM, user_message
 from .state import IncidentState
 from .tools import ToolBox
@@ -26,13 +27,39 @@ QUESTION = "Hello, this is your home safety system. Did you fall? Can you hear m
 CALLING = "I am calling for help now. Stay where you are."
 HELP_COMING = "Help is on the way."
 CLOSING = "Thank you. I will not call for help. Take care."
-FIRST_LISTEN_S = 10.0
 TURN_TIMEOUT_S = 20.0
+NOTE_WORDS = 15
+NOTE_REQUEST = ("\nThe alert is now CLOSED as a false alarm. Use write_note to save one short note (at most "
+                f"{NOTE_WORDS} words) for the operator about what the person was doing, to help with future alerts.")
+
+_tasks: set = set()
+
+
+def _background(coro) -> None:
+    t = asyncio.create_task(coro)
+    _tasks.add(t)
+    t.add_done_callback(_tasks.discard)
+
+
+async def drain_background() -> None:
+    """Wait for the post-incident tasks (memory note proposal). Used by tests and the simulator."""
+    while True:                     # gather() on finished tasks does not yield (3.12): wait on unfinished ones only
+        pending = [t for t in _tasks if not t.done()]
+        if not pending:
+            break
+        await asyncio.gather(*pending, return_exceptions=True)
+    await asyncio.sleep(0)
+
+
+def make_llm(timeout: float = TURN_TIMEOUT_S):
+    from .llm import OllamaLLM
+    return OllamaLLM(timeout=timeout)
 
 
 class Incident:
     def __init__(self, alert: CandidateAlert, io, llm, store, resident_id, clock, max_turns, max_seconds,
-                 turn_timeout, trace):
+                 turn_timeout, trace, note_after_close=True):
+        self.note_after_close = note_after_close
         self.alert, self.io, self.llm, self.store, self.clock = alert, io, llm, store, clock
         self.max_turns, self.max_seconds, self.turn_timeout = max_turns, max_seconds, turn_timeout
         self.state = IncidentState(alert.alert_id, resident_id, alert.t_confirm, t_start=clock(), t_fall=alert.t_fall)
@@ -42,10 +69,25 @@ class Incident:
         self.turn = 0
 
     # ------------------------------------------------------------------ journal
-    def step(self, thought: str, tool: str, args: dict, result: dict) -> None:
+    def step(self, thought: str, tool: str, args: dict, result: dict, publish: bool = True) -> None:
+        """Record a step in the state; publish it unless LiveIO already shows it (speak, heard, visual)."""
         s = AgentStep(self.turn, thought, tool, dict(args or {}), dict(result or {}), round(self.clock() - self.state.t_start, 2))
         self.state.steps.append(s)
-        bus.publish("agent_step", to_payload(s))
+        if publish:
+            self._publish(s)
+
+    def show(self, thought: str, tool: str, args: dict, result: dict) -> None:
+        """Console journal only: not added to the state the model sees."""
+        self._publish(AgentStep(self.turn, thought, tool, dict(args or {}), dict(result or {}),
+                                round(self.clock() - self.state.t_start, 2)))
+
+    @staticmethod
+    def _publish(s: AgentStep) -> None:
+        payload = to_payload(s)
+        r = payload["result"]
+        if isinstance(r.get("heard"), dict):           # flat, so the console prints cls and transcript
+            payload["result"] = {**{k: v for k, v in r.items() if k != "heard"}, **r["heard"]}
+        bus.publish("agent_step", payload)
 
     def guardrail(self, rule: str, action: str, **detail) -> None:
         bus.publish("guardrail", {"rule": rule, "action": action, **detail})
@@ -80,8 +122,23 @@ class Incident:
             await asyncio.wait_for(self.io.speak(CLOSING), 30)
         except Exception:
             pass
+        if self.note_after_close and self.store is not None:
+            _background(self._note_after_close())          # after the outcome: never delays the decision
         return Outcome("closed_false_alarm", f"both proofs (image not_fall + spoken ok): {reason}"[:200],
                        time.time(), False)
+
+    async def _note_after_close(self) -> None:
+        """One more LLM turn, after a closed false alarm, to propose a memory note (pending until the
+        operator approves it in the console). Any failure: no note."""
+        try:
+            user = user_message(self.state.render(self.clock()), None, guardrails.key_facts(self.state)) + NOTE_REQUEST
+            raw = await asyncio.wait_for(self.llm.step(SYSTEM, user, self.state), self.turn_timeout)
+            step, err = parse_step(raw)
+            text = " ".join(str((step or {}).get("args", {}).get("text", "")).split()[:NOTE_WORDS])
+            if err is None and step["tool"] == "write_note" and text:
+                memory.write_note(self.store, self.state.resident_id, text, self.state.alert_id)
+        except Exception:
+            pass
 
     async def _finish_look(self) -> None:
         """Complete the early image check for the incident card (after the call, never before it)."""
@@ -100,17 +157,21 @@ class Incident:
     # ------------------------------------------------------------------ the run
     async def run(self) -> Outcome:
         # 1. fast path, by code
+        # (the state the model sees is the one evaluated in results/p2_agent.md; the console gets a
+        #  shorter journal: profile line after the first answer, no duplicate of LiveIO's speak/heard)
         p = await self.tools.t_get_profile()
-        self.step("Read the profile at the alert.", "get_profile", {}, p)
+        self.step("Read the profile at the alert.", "get_profile", {}, p, publish=False)
+        n = {"notes": []}
         if self.store is not None:
-            memory.seed_demo_notes(self.store)
             n = await self.tools.t_recall_notes()
-            self.step("Read the approved notes at the alert.", "recall_notes", {}, n)
+            self.step("Read the approved notes at the alert.", "recall_notes", {}, n, publish=False)
         self.tools.pending_look = asyncio.create_task(self.io.look_again())
-        r = await self.tools.t_speak(QUESTION)
-        self.step("Ask at once, while the images are checked.", "speak", {"text": QUESTION}, r)
-        r = await self.tools.t_listen(FIRST_LISTEN_S)
-        self.step("Listen for the answer.", "listen", {"seconds": FIRST_LISTEN_S}, r)
+        r = await self.tools.t_speak(QUESTION)           # a question: the tool listens for the answer
+        self.step("Ask at once, while the images are checked.", "speak", {"text": QUESTION}, r, publish=False)
+        self.show("Profile read at the alert.", "get_profile", {},
+                  {"profile": short_profile(p, brief=True)} if "error" not in p else p)
+        if n.get("notes"):
+            self.show("Approved notes read at the alert.", "recall_notes", {}, n)
 
         # 2. LLM turns under the guardrails
         error = None
@@ -118,14 +179,14 @@ class Incident:
             v = self.tools.take_finished_look()
             if v is not None:
                 self.step("Image check started at the alert finished.", "look_again", {},
-                          {k: x for k, x in to_payload(v).items() if k != "variant"})
+                          {k: x for k, x in to_payload(v).items() if k != "variant"}, publish=False)
             rule = guardrails.forced_call(self.state, self.health, self.clock(), self.max_turns, self.max_seconds)
             if rule:
                 return await self.call(rule, forced=True)
 
             self.health.turns += 1
             self.turn = self.health.turns
-            user = user_message(self.state.render(self.clock()), error)
+            user = user_message(self.state.render(self.clock()), error, guardrails.key_facts(self.state))
             remaining = self.max_seconds - (self.clock() - self.state.t_start)
             try:
                 raw = await asyncio.wait_for(self.llm.step(SYSTEM, user, self.state),
@@ -169,17 +230,17 @@ class Incident:
 async def run_incident(alert: CandidateAlert, io, *, llm=None, store=None, resident_id: str | None = None,
                        clock=time.monotonic, max_turns: int = guardrails.MAX_TURNS,
                        max_seconds: float = guardrails.MAX_SECONDS, turn_timeout: float = TURN_TIMEOUT_S,
-                       trace: list | None = None) -> Outcome:
+                       trace: list | None = None, note_after_close: bool = True) -> Outcome:
     """Called by incident.run(alert, live_io). Keyword arguments are for the simulator and tests."""
     from .. import config
     from ..store import Recorder, Store
     if llm is None:
-        from .llm import OllamaLLM
-        llm = OllamaLLM(timeout=turn_timeout)
-    if store is None:
+        llm = make_llm(turn_timeout)
+    if store is None:                                  # live system: the real log, with the demo note
         store = Store()
+        memory.seed_demo_notes(store)
     rid = resident_id or config.RESIDENT_ID
-    inc = Incident(alert, io, llm, store, rid, clock, max_turns, max_seconds, turn_timeout, trace)
+    inc = Incident(alert, io, llm, store, rid, clock, max_turns, max_seconds, turn_timeout, trace, note_after_close)
     store.start_incident(alert.alert_id, rid, alert.t_fall, alert.t_confirm)
     rec = Recorder(store, alert.alert_id).start()
     out = None

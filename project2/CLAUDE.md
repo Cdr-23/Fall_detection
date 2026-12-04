@@ -22,7 +22,7 @@
 **Reste à faire :**
 | Qui | Quoi |
 |---|---|
-| Aristote | **Entraîner le classifieur** (sans lui, « I can't get up » = `confused` et l'appel attend une 2e question) ; tester l'appel FaceTime + BlackHole sur le Mac de Cosme (5 essais) ; éval §7.2 |
+| Aristote | **Fait (4/12 soir) :** classifieur entraîné sur le Mac d'Aristote (validation 93 %, 0 `needs_help` → `ok` sur les 29 phrases de contrôle `responses_dev.csv`) ; répétition complète sur son Mac (« I can't get up » → appel 12 s après l'alerte) ; vrai message + vrai appel reçus par la ligne de démo (sur macOS 26+, l'app Téléphone compose sans confirmation ; raccroche seule après un test). **Reste :** installer BlackHole (mot de passe admin) pour que la voix passe dans l'appel, puis 5 essais avec le 4e membre ; test du silence (`eval/eval_silence.py`) dans une pièce **sans voix ni musique** (le 1er essai a capté des voix : invalide) ; éval §7.2 dès que Cosme a écrit ses 50 phrases (100/150 écrites, **toutes rédigées par IA** : Alain avec une IA, et 50 par l'assistant qui a construit le classifieur, donc non indépendantes ; le rapport le dit et donne les résultats par auteur) |
 | Alain | Évals §7.3 (agent vs chaîne fixe) et §7.4 (mémoire) ; choix du modèle : % de JSON valides (B11) ; impact (B23) |
 | Cosme | Éval visuelle sur GMDCSA-24 (téléchargement en cours) ; éval §7.5 dès que les vidéos de l'équipe et `data/own/labels.csv` existent ; README final |
 | 4e membre + tous | **Tourner les vidéos** (§7.5 : 3 chutes dont une sans réponse, 2 « se pencher vite », 2 « s'allonger ») et écrire `labels.csv` **avant** de lancer quoi que ce soit ; installer le certificat mkcert sur l'iPhone caméra |
@@ -406,13 +406,13 @@ La démo tourne sur l'ordinateur d'**Aristote**, plus puissant que le Mac de Cos
 
 **Mise en route (une fois, ~1 h, à faire au plus tard dimanche) :**
 1. **Code :** `git fetch && git checkout project2 && git pull`. Python 3.12 : `python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt -r project2/requirements.txt`.
-2. **Outils :** `brew install ollama mkcert ffmpeg && brew install --cask blackhole-2ch` (mot de passe administrateur ; redémarrer si BlackHole n'apparaît pas dans les réglages audio). Puis `ollama serve &` et `ollama pull gemma3:4b`.
+2. **Outils :** `brew install ollama mkcert ffmpeg switchaudio-osx && brew install --cask blackhole-2ch` (mot de passe administrateur ; redémarrer si BlackHole n'apparaît pas dans les réglages audio). `switchaudio-osx` permet à `call.py` de basculer le micro du Mac sur BlackHole pendant l'appel, puis de le remettre. Puis `ollama serve &` et `ollama pull gemma3:4b`.
 3. **Ce qui n'est pas dans git :**
    - le classifieur entraîné (`project2/models/response_cls/`) : le réentraîner sur sa machine avec `training/train_classifier.py` ;
    - les poids YOLO, Kokoro, Whisper et le modèle spaCy : ils se téléchargent seuls au premier Warm-up (prévoir du réseau) ;
    - les vidéos du plan B : `python src/download.py` (URFD) et les vidéos de l'équipe dans `data/own/` (AirDrop, jamais dans git).
 4. **`project2/.env`** (copie de `.env.example`) : `EMERGENCY_DEMO_NUMBERS` = numéro du 4e membre, `LLM_MODEL=gemma3:4b`, `RESIDENT_ID=margaret`. Ajouter `CALL_DRY_RUN=1` pendant les essais, et le retirer pour la démo.
-5. **Appel :** FaceTime et Messages connectés à son identifiant Apple. FaceTime → Réglages → Micro = **BlackHole 2ch**. Réglages Système → Confidentialité → Accessibilité : autoriser le Terminal (pour le clic automatique). **5 appels de test réussis** vers l'iPhone du 4e membre.
+5. **Appel :** FaceTime et Messages connectés à son identifiant Apple. Sur macOS 26+, `facetime-audio://` passe par l'app **Téléphone**, qui compose **sans confirmation** : pas de clic automatique, pas de réglage d'accessibilité (encore nécessaires sous macOS < 26). Le micro est basculé sur **BlackHole 2ch** par `call.py` (sinon le régler à la main). Essai : `cd project2 && CALL_DRY_RUN=0 ../.venv/bin/python -m fallagent.voice.call` (message + appel, raccroche après 30 s). **5 appels de test réussis** vers l'iPhone du 4e membre.
 6. **Certificat :** `cd project2 && ../.venv/bin/python -m fallagent` crée un certificat pour **sa** machine. Envoyer par AirDrop le fichier `rootCA.pem` de **son** dossier `mkcert -CAROOT` vers l'iPhone caméra, l'installer (Réglages → Général → VPN et gestion de l'appareil), puis activer la confiance totale (Réglages → Général → Informations → Réglages des certificats). Le certificat du Mac de Cosme ne sert plus.
 7. **Vérification :** `pytest project2/tests -q` passe. Puis, dans la console (`https://localhost:8443/console`) : **Warm-up** → **Replay** de `data/raw/fall-01-cam0.mp4` avec une réponse tapée → la fiche s'affiche et l'iPhone du 4e membre sonne.
 

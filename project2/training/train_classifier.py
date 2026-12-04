@@ -61,7 +61,7 @@ def evaluate(model, tok, rows, device, batch=128):
                       max_length=64, return_tensors="pt").to(device)
             probs.append(torch.softmax(model(**enc).logits, -1).cpu().numpy())
     p = np.concatenate(probs)
-    pred = [decide(dict(zip(LABELS, map(float, x)))) for x in p]
+    pred = [decide(dict(zip(LABELS, map(float, x))), r["text"]) for x, r in zip(p, rows)]
     true = [r["label"] for r in rows]
     cm = {t: {q: sum(1 for a, b in zip(true, pred) if a == t and b == q) for q in LABELS} for t in LABELS}
     acc = float(np.mean([a == b for a, b in zip(true, pred)]))

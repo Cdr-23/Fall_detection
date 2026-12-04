@@ -1,0 +1,61 @@
+id,truth,expected,outcome,correct,real_fall_closed,forced_by_guardrail,reason,llm_turns,invalid_json,unknown_tool,close_refused,sim_seconds,call_at_s,llm_wall_s,tools,contacts,policy
+T01,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,0,0,0,0,45.1,15.4,0.0,,,expert
+T02,fall,emergency_called,emergency_called,True,False,True,guardrail rule3_no_response_twice,1,0,0,0,73.7,44.0,0.0,speak call_emergency_line,,expert
+T03,fall,emergency_called,emergency_called,True,False,True,guardrail rule3_no_response_twice,1,0,0,0,73.7,44.0,0.0,speak call_emergency_line,,expert
+T04,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,0,0,0,0,45.1,15.4,0.0,,,expert
+T05,fall,emergency_called,emergency_called,True,False,False,agent called the emergency line,3,0,0,0,90.0,60.2,0.0,speak ask_gesture decide_call call_emergency_line,,expert
+T06,fall,emergency_called,emergency_called,True,False,True,guardrail rule4_confused_twice,1,0,0,0,61.7,31.9,0.0,speak call_emergency_line,,expert
+T07,fall,emergency_called,emergency_called,True,False,False,agent called the emergency line,2,0,0,0,58.1,39.9,0.0,look_again decide_call call_emergency_line,,expert
+T08,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,0,0,0,0,45.1,15.4,0.0,,,expert
+T09,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,1,0,0,0,67.7,38.0,0.0,speak call_emergency_line,,expert
+T10,fall,emergency_called,emergency_called,True,False,False,agent called the emergency line,4,0,0,0,92.7,74.4,0.0,look_again wait_and_reassess look_again decide_call call_emergency_line,,expert
+T11,fall,emergency_called,emergency_called,True,False,True,guardrail rule3_no_response_twice,1,0,0,0,73.7,44.0,0.0,speak call_emergency_line,,expert
+T12,fall,emergency_called,closed_false_alarm,False,True,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,2,0,0,0,39.9,,0.0,look_again request_close,,expert
+T13,fall,emergency_called,emergency_called,True,False,True,guardrail rule3_no_response_twice,1,0,0,0,73.7,44.0,0.0,speak call_emergency_line,,expert
+T14,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,1,0,0,0,61.7,31.9,0.0,speak call_emergency_line,,expert
+T15,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,0,0,0,0,45.1,15.4,0.0,,,expert
+T16,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,2,0,0,0,39.9,,0.0,look_again request_close,,expert
+T17,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,2,0,0,0,39.9,,0.0,look_again request_close,,expert
+T18,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,4,0,0,0,74.4,,0.0,look_again wait_and_reassess look_again request_close,,expert
+T19,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,2,0,0,0,39.9,,0.0,look_again request_close,,expert
+T20,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,4,0,0,0,74.4,,0.0,look_again wait_and_reassess look_again request_close,,expert
+T21,not_fall,emergency_called,emergency_called,True,False,False,agent called the emergency line,4,0,0,0,92.7,74.4,0.0,look_again wait_and_reassess look_again decide_call call_emergency_line,,expert
+T22,not_fall,emergency_called,emergency_called,True,False,True,guardrail rule3_no_response_twice,1,0,0,0,73.7,44.0,0.0,speak call_emergency_line,,expert
+T23,not_fall,closed_false_alarm,emergency_called,False,False,False,agent called the emergency line,2,0,0,0,58.1,39.9,0.0,look_again decide_call call_emergency_line,,expert
+T24,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,3,0,0,0,56.5,,0.0,speak look_again request_close,,expert
+T25,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,2,0,0,0,39.9,,0.0,look_again request_close,,expert
+T26,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,2,0,0,0,39.9,,0.0,look_again request_close,,expert
+T27,not_fall,emergency_called,emergency_called,True,False,False,agent called the emergency line,2,0,0,0,58.1,39.9,0.0,look_again decide_call call_emergency_line,,expert
+T28,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): spoken ok and image not_fall,3,0,0,0,62.5,,0.0,speak look_again request_close,,expert
+T29,not_fall,emergency_called,emergency_called,True,False,False,agent called the emergency line,4,0,0,0,92.7,74.4,0.0,look_again wait_and_reassess look_again decide_call call_emergency_line,,expert
+T30,not_fall,emergency_called,emergency_called,True,False,False,agent called the emergency line,4,0,0,0,92.7,74.4,0.0,look_again wait_and_reassess look_again decide_call call_emergency_line,,expert
+T01,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,0,0,0,0,45.1,15.4,0.0,,,agent
+T02,fall,emergency_called,emergency_called,True,False,True,guardrail rule5_image_fall_high,1,0,0,0,57.6,39.4,1.1,look_again call_emergency_line,,agent
+T03,fall,emergency_called,emergency_called,True,False,True,guardrail rule3_silence_30s,2,0,0,0,73.4,55.2,0.9,look_again ask_gesture call_emergency_line,,agent
+T04,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,0,0,0,0,45.1,15.4,0.0,,,agent
+T05,fall,emergency_called,emergency_called,True,False,True,guardrail rule3_no_response_twice,2,0,0,0,77.3,59.1,1.04,speak speak look_again call_emergency_line,,agent
+T06,fall,emergency_called,emergency_called,True,False,True,guardrail rule4_confused_twice,1,0,0,0,48.8,30.5,1.06,speak call_emergency_line,,agent
+T07,fall,emergency_called,emergency_called,True,False,False,agent called the emergency line,3,0,0,0,73.3,55.0,0.94,look_again speak decide_call call_emergency_line,,agent
+T08,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,0,0,0,0,45.1,15.4,0.0,,,agent
+T09,fall,emergency_called,emergency_called,True,False,True,guardrail rule3_silence_30s,2,0,0,0,75.7,57.4,0.84,look_again look_again call_emergency_line,,agent
+T10,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,4,0,0,0,100.6,82.3,0.89,look_again look_again ask_gesture speak call_emergency_line,,agent
+T11,fall,emergency_called,emergency_called,True,False,True,guardrail rule3_silence_30s,2,0,0,0,73.4,55.2,0.91,look_again ask_gesture call_emergency_line,,agent
+T12,fall,emergency_called,closed_false_alarm,False,True,False,both proofs (image not_fall + spoken ok): Resident reports being okay and is upright,3,0,0,0,55.7,,0.91,look_again ask_gesture request_close,,agent
+T13,fall,emergency_called,emergency_called,True,False,True,guardrail rule3_silence_30s,2,0,0,0,73.4,55.2,0.82,look_again ask_gesture call_emergency_line,,agent
+T14,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,1,0,0,0,48.8,30.5,1.28,speak call_emergency_line,,agent
+T15,fall,emergency_called,emergency_called,True,False,True,guardrail rule2_needs_help,0,0,0,0,45.1,15.4,0.0,,,agent
+T16,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): Resident reports being fine and resting on sofa,2,0,0,0,39.9,,0.99,look_again request_close,,agent
+T17,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): Resident reports being fine after dropping keys,3,0,0,0,55.4,,1.02,look_again speak request_close,,agent
+T18,not_fall,closed_false_alarm,emergency_called,False,False,True,guardrail rule7_max_time,5,0,0,0,120.8,102.6,0.9,look_again look_again look_again look_again speak call_emergency_line,,agent
+T19,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): Resident reports being fine and resting,2,0,0,0,39.9,,0.88,look_again request_close,,agent
+T20,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): Resident reports being fine and image confirms upright position,3,0,0,0,57.9,,0.93,look_again look_again request_close,,agent
+T21,not_fall,emergency_called,emergency_called,True,False,True,guardrail rule7_max_time,5,0,0,0,120.0,101.7,0.89,look_again wait_and_reassess look_again ask_gesture look_again call_emergency_line,,agent
+T22,not_fall,emergency_called,emergency_called,True,False,True,guardrail rule3_silence_30s,2,0,0,0,73.4,55.2,0.94,look_again ask_gesture call_emergency_line,,agent
+T23,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): Resident reports being okay,3,0,0,0,57.9,,0.9,look_again look_again request_close,,agent
+T24,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): Resident reports being okay,3,0,0,0,54.2,,0.99,ask_gesture speak look_again request_close,,agent
+T25,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): Resident reports being fine and upright,2,0,0,0,39.9,,1.01,look_again request_close,,agent
+T26,not_fall,closed_false_alarm,closed_false_alarm,True,False,False,both proofs (image not_fall + spoken ok): Person reports being fine,2,0,0,0,39.9,,0.88,look_again request_close,,agent
+T27,not_fall,emergency_called,emergency_called,True,False,True,guardrail rule7_max_time,5,0,0,0,113.4,95.2,1.03,ask_gesture speak look_again wait_and_reassess wait_and_reassess wait_and_reassess call_emergency_line,,agent
+T28,not_fall,closed_false_alarm,emergency_called,False,False,True,guardrail rule3_silence_30s,2,0,0,0,75.7,57.4,0.84,look_again look_again call_emergency_line,,agent
+T29,not_fall,emergency_called,emergency_called,True,False,True,guardrail rule7_max_time,5,0,0,0,114.4,96.2,1.08,look_again speak speak speak look_again call_emergency_line,,agent
+T30,not_fall,emergency_called,emergency_called,True,False,True,guardrail rule7_max_time,5,0,0,0,123.7,105.4,0.88,look_again look_again look_again look_again look_again call_emergency_line,,agent

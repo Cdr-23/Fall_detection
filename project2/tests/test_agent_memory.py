@@ -33,7 +33,7 @@ def test_same_question_needs_a_new_fact():
 
 def test_agent_cannot_repeat_a_question_without_new_fact():
     io = FakeIO(answers=[("ok", "I'm fine")], visuals=[("uncertain", "low")])
-    q = "Are you hurt anywhere?"
+    q = "Please stay still, I am checking."           # a statement: no listening, so no new fact
     llm = ScriptLLM([step("speak", text=q), step("speak", text=q)], default=step("call_emergency_line"))
     asyncio.run(harness.run_incident(alert(), io, llm=llm, store=mem_store(), resident_id="margaret", clock=io.clock))
     assert io.said.count(q) == 1

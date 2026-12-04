@@ -23,5 +23,7 @@ Rules when in doubt:
   perfect punctuation; include some typical transcription errors).
 - Include traps: mixed answers (*"I'm fine… my hip hurts"*), polite requests (*"could you call my
   daughter"*), cut sentences, mishearings, a confused person who says "fine".
-- **Do not look at `responses_train.csv`** before writing yours, and do not change the test set
-  after the first evaluation run. It is used once.
+- **Do not look at `responses_train.csv` or `responses_dev.csv`** before writing yours (the
+  first is the training data, the second the checks used while building the classifier), and do
+  not try the trained classifier on your sentences. Do not change the test set after the first
+  evaluation run: it is used once (`python project2/eval/eval_classifier.py`).

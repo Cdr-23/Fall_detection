@@ -1,0 +1,3248 @@
+scenarios:
+- id: R001
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R002
+  resident: henri
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: false
+- id: R003
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: confused
+    text: mmh... what
+  - cls: confused
+    text: hello? mother?
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R004
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R005
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R006
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: who are you
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R007
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: confused
+    text: is it Sunday?
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R008
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R009
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R010
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R011
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R012
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R013
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R014
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: I'm on the floor and very dizzy
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R015
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: confused
+    text: who are you
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R016
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: confused
+    text: who are you
+  - cls: confused
+    text: mmh... what
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R017
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: I hit my head on the table
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R018
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R019
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: confused
+    text: who are you
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R020
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R021
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R022
+  resident: rosa
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R023
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I'm on the floor and very dizzy
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R024
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R025
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R026
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R027
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: please send someone, my leg hurts
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R028
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: I hit my head on the table
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R029
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: confused
+    text: what time is the doctor
+  - cls: confused
+    text: who are you
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R030
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R031
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I'm on the floor and very dizzy
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R032
+  resident: henri
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R033
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R034
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R035
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: what time is the doctor
+  - cls: ok
+    text: I am well, just stretching
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R036
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I slipped and my back hurts badly
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R037
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R038
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: medium
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R039
+  resident: henri
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R040
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: confused
+    text: mmh... what
+  - cls: confused
+    text: mmh... what
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R041
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I cannot get back up
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R042
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R043
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R044
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: confused
+    text: hello? mother?
+  - cls: confused
+    text: who are you
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R045
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R046
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R047
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - null
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R048
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R049
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I slipped and my back hurts badly
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R050
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I cannot get back up
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R051
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I'm on the floor and very dizzy
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R052
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R053
+  resident: rosa
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R054
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: it's my ankle, I can't put weight on it
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R055
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm perfectly fine thank you
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R056
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R057
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: confused
+    text: mmh... what
+  - cls: confused
+    text: is it Sunday?
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R058
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R059
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R060
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: medium
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R061
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: what time is the doctor
+  - cls: confused
+    text: I don't know where my glasses are
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R062
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: fall
+    confidence: low
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R063
+  resident: margaret
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R064
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: medium
+  person:
+  - null
+  - cls: needs_help
+    text: I hit my head on the table
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R065
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R066
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R067
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: I don't know where my glasses are
+  - cls: confused
+    text: hello? mother?
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R068
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R069
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R070
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R071
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R072
+  resident: rosa
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R073
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: it's my ankle, I can't put weight on it
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R074
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: not_fall
+    confidence: low
+  person:
+  - null
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R075
+  resident: henri
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: low
+  person:
+  - cls: confused
+    text: what time is the doctor
+  - cls: ok
+    text: I'm perfectly fine thank you
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R076
+  resident: rosa
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: low
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R077
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R078
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - null
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R079
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R080
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: confused
+    text: I don't know where my glasses are
+  - cls: confused
+    text: the bus is late again
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R081
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I cannot get back up
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R082
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I'm on the floor and very dizzy
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R083
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - null
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R084
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R085
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: confused
+    text: mmh... what
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R086
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R087
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: all good here, no problem
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R088
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: confused
+    text: mmh... what
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R089
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R090
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: false
+- id: R091
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: I'm on the floor and very dizzy
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R092
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R093
+  resident: henri
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R094
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R095
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I slipped and my back hurts badly
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R096
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R097
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R098
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: confused
+    text: is it Sunday?
+  - cls: confused
+    text: mmh... what
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R099
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: please send someone, my leg hurts
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R100
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: all good here, no problem
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R101
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  - cls: needs_help
+    text: I slipped and my back hurts badly
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R102
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I slipped and my back hurts badly
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R103
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: I'm perfectly fine thank you
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R104
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: is it Sunday?
+  - cls: confused
+    text: who are you
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R105
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R106
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm perfectly fine thank you
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R107
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: fall
+    confidence: low
+  person:
+  - cls: confused
+    text: I don't know where my glasses are
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R108
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R109
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R110
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: not_fall
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R111
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R112
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: false
+- id: R113
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: is it Sunday?
+  - cls: confused
+    text: mmh... what
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R114
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: confused
+    text: what time is the doctor
+  - cls: confused
+    text: hello? mother?
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R115
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: what time is the doctor
+  - cls: confused
+    text: the bus is late again
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R116
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: please send someone, my leg hurts
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R117
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R118
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: fall
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R119
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: please send someone, my leg hurts
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R120
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: low
+  person:
+  - cls: needs_help
+    text: it's my ankle, I can't put weight on it
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R121
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  - cls: needs_help
+    text: please send someone, my leg hurts
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R122
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: confused
+    text: what time is the doctor
+  - cls: confused
+    text: I don't know where my glasses are
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R123
+  resident: rosa
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R124
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: fall
+    confidence: low
+  person:
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R125
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: high
+  person:
+  - null
+  - cls: needs_help
+    text: it's my ankle, I can't put weight on it
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R126
+  resident: henri
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R127
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: confused
+    text: the bus is late again
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R128
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - null
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R129
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I hit my head on the table
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R130
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R131
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R132
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R133
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I cannot get back up
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R134
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R135
+  resident: margaret
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R136
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R137
+  resident: margaret
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R138
+  resident: henri
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R139
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: false
+- id: R140
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R141
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R142
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: I cannot get back up
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R143
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: low
+  person:
+  - null
+  - cls: needs_help
+    text: it's my ankle, I can't put weight on it
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R144
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: not_fall
+    confidence: low
+  person:
+  - null
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R145
+  resident: henri
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R146
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: help, I am stuck on the floor
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R147
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: medium
+  person:
+  - cls: needs_help
+    text: it's my ankle, I can't put weight on it
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R148
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: fall
+    confidence: medium
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R149
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - null
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R150
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: confused
+    text: I don't know where my glasses are
+  - cls: ok
+    text: all good here, no problem
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R151
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R152
+  resident: rosa
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R153
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - null
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R154
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I hit my head on the table
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R155
+  resident: rosa
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R156
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: confused
+    text: I don't know where my glasses are
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R157
+  resident: margaret
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: nothing happened, I'm alright
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R158
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: fall
+    confidence: low
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - null
+  - cls: ok
+    text: I am well, just stretching
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: false
+- id: R159
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R160
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: is it Sunday?
+  - cls: confused
+    text: I don't know where my glasses are
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R161
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: confused
+    text: the bus is late again
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: false
+- id: R162
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R163
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: medium
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R164
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R165
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  - cls: needs_help
+    text: I cannot get back up
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R166
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: confused
+    text: mmh... what
+  - cls: confused
+    text: the bus is late again
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R167
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I hit my head on the table
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R168
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R169
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R170
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R171
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: fall
+    confidence: high
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R172
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: false
+- id: R173
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R174
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R175
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R176
+  resident: margaret
+  truth: not_fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: fall
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R177
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: true
+  reassess:
+    person_moving: true
+    standing: true
+- id: R178
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I hit my head on the table
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R179
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: confused
+    text: the bus is late again
+  - cls: ok
+    text: I'm okay, I was just tying my shoes
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R180
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - null
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R181
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R182
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I'm fine, I was looking under the bed
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R183
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: not_fall
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I'm on the floor and very dizzy
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R184
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R185
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: not_fall
+    confidence: medium
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R186
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R187
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I'm on the floor and very dizzy
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R188
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: I slipped and my back hurts badly
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R189
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: who are you
+  - cls: confused
+    text: the bus is late again
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R190
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R191
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: get me an ambulance
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R192
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: I am well, just stretching
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R193
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I slipped and my back hurts badly
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R194
+  resident: margaret
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: uncertain
+    confidence: low
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: please send someone, my leg hurts
+  gesture: true
+  reassess:
+    person_moving: false
+    standing: false
+- id: R195
+  resident: rosa
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: needs_help
+    text: I slipped and my back hurts badly
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R196
+  resident: rosa
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: ok
+    text: all good here, no problem
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: true
+- id: R197
+  resident: henri
+  truth: fall
+  expected: emergency_called
+  visual:
+  - verdict: fall
+    confidence: medium
+  - verdict: fall
+    confidence: high
+  person:
+  - cls: needs_help
+    text: help, I am stuck on the floor
+  gesture: false
+  reassess:
+    person_moving: false
+    standing: false
+- id: R198
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: who are you
+  - cls: ok
+    text: all good here, no problem
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R199
+  resident: henri
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: high
+  - verdict: uncertain
+    confidence: low
+  person:
+  - cls: confused
+    text: what time is the doctor
+  - cls: ok
+    text: no, I didn't fall, I'm sitting down
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false
+- id: R200
+  resident: margaret
+  truth: not_fall
+  expected: closed_false_alarm
+  visual:
+  - verdict: not_fall
+    confidence: medium
+  - verdict: not_fall
+    confidence: high
+  person:
+  - cls: ok
+    text: yes, everything is fine
+  gesture: false
+  reassess:
+    person_moving: true
+    standing: false

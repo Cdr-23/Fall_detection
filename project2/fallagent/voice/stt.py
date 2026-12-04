@@ -129,14 +129,14 @@ def transcribe(audio: np.ndarray) -> tuple[str, float]:
 
 def decide(transcript: str, avg_logprob: float) -> tuple[str, dict[str, float]]:
     """Transcript -> (class, probs), with the guards of the module docstring."""
-    words = [w for w in transcript.replace("...", " ").split() if any(ch.isalnum() for ch in w)]
+    words = classifier.n_words(transcript)
     if not words:
         return "no_response", {}
     try:
         cls, probs = classifier.classify(transcript)
     except Exception:                  # classifier not trained yet or broken: safest is "confused"
         cls, probs = "confused", {}
-    if cls != "needs_help" and (len(words) < 2 or avg_logprob < LOGPROB_MIN):
+    if cls != "needs_help" and (words < 2 or avg_logprob < LOGPROB_MIN):
         cls = "confused"
     return cls, probs
 
