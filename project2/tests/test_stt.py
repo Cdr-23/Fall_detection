@@ -62,3 +62,51 @@ def test_missing_classifier_is_confused(monkeypatch):
         raise FileNotFoundError("no model")
     monkeypatch.setattr(stt.classifier, "classify", broken)
     assert stt.decide("I'm fine thank you", -0.2) == ("confused", {})
+
+
+def test_is_echo():
+    q = "Margaret, can you hear me clearly? Can you move?"
+    assert stt.is_echo("Move.", q) and stt.is_echo("can you move", q) and stt.is_echo("Hear me clearly.", q)
+    assert not stt.is_echo("No, I'm not hurt", q)
+    assert not stt.is_echo("I can't move", q)                  # not a run of the question's words
+    assert not stt.is_echo("can you hear me clearly can you", q)   # too long to be a leftover
+    assert not stt.is_echo("Move.", "")
+
+
+class EnergyTracker(stt.VadTracker):
+    """Silero replaced by an energy threshold, to script the audio in tests."""
+    def __init__(self):
+        self.n, self.voiced, self.first_voiced, self.last_voiced = 0, 0, None, None
+
+    def push(self, frame):
+        if float(np.abs(frame).mean()) > 0.05:
+            self.voiced += 1
+            if self.first_voiced is None:
+                self.first_voiced = self.n
+            self.last_voiced = self.n
+        self.n += 1
+
+
+def test_listen_drops_the_echo_of_our_question_and_keeps_the_answer(monkeypatch):
+    from fallagent import bus
+    monkeypatch.setattr(stt, "VadTracker", EnergyTracker)
+    said = iter(["Move.", "No, I'm not hurt"])
+    monkeypatch.setattr(stt, "transcribe", lambda audio: (next(said), -0.2))
+    fake_classifier(monkeypatch, "ok")
+
+    async def run():
+        listener = stt.Listener()
+        bus.publish("speak", {"text": "Margaret, can you hear me clearly? Can you move?"})
+        loud, quiet = np.full(1600, 12000, "<i2").tobytes(), np.zeros(1600, "<i2").tobytes()
+        script = [loud] * 4 + [quiet] * 15 + [loud] * 8 + [quiet] * 20   # echo, pause, answer, pause
+
+        async def phone():
+            for pkt in script:
+                listener.feed(pkt)
+                await asyncio.sleep(0.1)
+        task = asyncio.create_task(phone())
+        h = await listener.listen(8)
+        task.cancel()
+        return h, listener.echoes_dropped
+    h, dropped = asyncio.run(run())
+    assert dropped == 1 and h.transcript == "No, I'm not hurt" and h.cls == "ok"
