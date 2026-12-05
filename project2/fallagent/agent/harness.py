@@ -13,6 +13,9 @@ Option VOICE_CLOSE=1 (.env, decided on 4/12 for the demo, off by default): a cle
 the first question closes the alert at once, without waiting for the image (which calls every lying
 person a fall), and the family contact is told. Weaker than rule 1: a real fall whose answer is
 misheard or misclassified as "ok" is closed (2/51 needs_help answers were classified ok in 7.2).
+Option FIRST_QUESTION_SETTLE_S (.env, 0 = off): before the first question, wait (2 s at a time, at
+most this long) until the person has stopped moving, so that the question does not come while they
+are still lying down (seen in the 4/12 rehearsal). The image check runs meanwhile.
 """
 import asyncio
 import time
@@ -33,6 +36,7 @@ HELP_COMING = "Help is on the way."
 CLOSING = "Thank you. I will not call for help. Take care."
 TURN_TIMEOUT_S = 20.0
 VOICE_CLOSE = config.env("VOICE_CLOSE", "0") == "1"
+SETTLE_MAX_S = float(config.env("FIRST_QUESTION_SETTLE_S", "0"))
 NOTE_WORDS = 15
 NOTE_REQUEST = ("\nThe alert is now CLOSED as a false alarm. Use write_note to save one short note (at most "
                 f"{NOTE_WORDS} words) for the operator about what the person was doing, to help with future alerts.")
@@ -131,6 +135,21 @@ class Incident:
             _background(self._note_after_close())          # after the outcome: never delays the decision
         return Outcome("closed_false_alarm", f"{basis}: {reason}"[:200], time.time(), False)
 
+    async def settle(self) -> None:
+        """Wait, at most SETTLE_MAX_S, until the person has stopped moving before the first question."""
+        waited = 0.0
+        while waited + 2 <= SETTLE_MAX_S:
+            try:
+                r = await asyncio.wait_for(self.io.wait_and_reassess(2), 6)
+            except Exception:
+                return                                    # never block the incident on this
+            waited += 2
+            if not r.get("person_moving", False):
+                break
+        if waited:
+            self.show("Waited until she stopped moving before asking.", "wait_and_reassess",
+                      {"seconds": waited}, {"person_moving": bool(r.get("person_moving", False))})
+
     async def voice_close(self) -> Outcome | None:
         """VOICE_CLOSE=1: one clear spoken 'ok' to the first question closes the alert; family told."""
         h = self.state.heard[-1] if self.state.heard else None
@@ -192,6 +211,7 @@ class Incident:
             n = await self.tools.t_recall_notes()
             self.step("Read the approved notes at the alert.", "recall_notes", {}, n, publish=False)
         self.tools.pending_look = asyncio.create_task(self.io.look_again())
+        await self.settle()
         r = await self.tools.t_speak(QUESTION)           # a question: the tool listens for the answer
         self.step("Ask at once, while the images are checked.", "speak", {"text": QUESTION}, r, publish=False)
         self.show("Profile read at the alert.", "get_profile", {},

@@ -6,3 +6,4 @@ import pytest
 def _demo_options_off(monkeypatch):
     from fallagent.agent import harness
     monkeypatch.setattr(harness, "VOICE_CLOSE", False)
+    monkeypatch.setattr(harness, "SETTLE_MAX_S", 0.0)

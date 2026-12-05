@@ -37,3 +37,35 @@ def test_off_by_default_an_ok_answer_does_not_close(monkeypatch):
     io = FakeIO(answers=[("ok", "I'm fine")], visuals=[("fall", "high")])
     out = _run(io, ScriptLLM())
     assert out.kind == "emergency_called"                        # rule 1 needs the image too
+
+
+class CountingIO(FakeIO):
+    def __init__(self, moving, **kw):
+        super().__init__(**kw)
+        self.reassess_result = {"person_moving": moving, "standing": False}
+        self.waits, self.first_question_after = 0, None
+
+    async def wait_and_reassess(self, seconds):
+        self.waits += 1
+        return await super().wait_and_reassess(seconds)
+
+    async def speak(self, text):
+        if self.first_question_after is None:
+            self.first_question_after = self.waits
+        await super().speak(text)
+
+
+def test_first_question_waits_until_the_person_is_still(monkeypatch):
+    monkeypatch.setattr(harness, "SETTLE_MAX_S", 6.0)
+    still = CountingIO(False, answers=[("needs_help", "I can't get up")], visuals=[("fall", "high")])
+    _run(still, ScriptLLM())
+    assert still.first_question_after == 1                     # still at the first check: ask after 2 s
+    moving = CountingIO(True, answers=[("needs_help", "I can't get up")], visuals=[("fall", "high")])
+    out = _run(moving, ScriptLLM())
+    assert moving.first_question_after == 3 and out.kind == "emergency_called"   # at most 6 s
+
+
+def test_no_wait_by_default():
+    io = CountingIO(True, answers=[("needs_help", "I can't get up")], visuals=[("fall", "high")])
+    _run(io, ScriptLLM())
+    assert io.first_question_after == 0
