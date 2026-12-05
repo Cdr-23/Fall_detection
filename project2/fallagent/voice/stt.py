@@ -14,6 +14,11 @@ Rules (fixed before any test):
 - empty transcript => "no_response"; fewer than 2 words or avg_logprob < -1.0 => "confused",
   except when the classifier says "needs_help" (a lone "Help!" must escalate at once);
 - otherwise the fine-tuned classifier (B10) decides.
+- echo guard: the iPhone plays the question and records the answer, and its microphone packets
+  reach the Mac a little late, so the end of the question can arrive after listening starts
+  (heard on 4/12: "...Can you move?" -> "Move." -> needs_help -> false call). If the FIRST speech
+  starts within ECHO_WINDOW_S and its words are a run of words of the last sentence the system
+  said (bus event `speak`), it is dropped and listening goes on.
 
 Run alone:  python -m fallagent.voice.stt --mic 8        (speak into the Mac's microphone)
             python -m fallagent.voice.stt --wav some.wav
@@ -26,6 +31,7 @@ from collections import deque
 
 import numpy as np
 
+from .. import bus
 from ..contracts import Heard
 from . import classifier
 
@@ -39,6 +45,21 @@ MIN_LISTEN_S, MAX_LISTEN_S = 3.0, 15.0
 LOGPROB_MIN = -1.0
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "base.en")
 BUFFER_S = 30
+ECHO_WINDOW_S = 1.0                 # speech starting this early may be the end of our own question
+ECHO_MAX_WORDS = 4
+
+
+def _words(text: str) -> list[str]:
+    import re
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def is_echo(transcript: str, prompt: str) -> bool:
+    """True if the transcript is a short run of consecutive words of what the system just said."""
+    t, p = _words(transcript), _words(prompt)
+    if not t or not p or len(t) > ECHO_MAX_WORDS:
+        return False
+    return any(p[i:i + len(t)] == t for i in range(len(p) - len(t) + 1))
 
 _vad = None
 _whisper = None
@@ -175,6 +196,16 @@ class Listener:
         self._total = 0                 # samples received since start
         self._kept_from = 0             # absolute index of the first kept sample
         self._lock = threading.Lock()
+        self._events = bus.subscribe()  # to know the last sentence the system said (echo guard)
+        self.last_prompt = ""
+        self.echoes_dropped = 0
+
+    def _update_prompt(self) -> str:
+        while not self._events.empty():
+            ev = self._events.get_nowait()
+            if ev.get("type") == "speak" and ev.get("text"):
+                self.last_prompt = ev["text"]
+        return self.last_prompt
 
     def feed(self, pcm: bytes) -> None:
         """Called by the server for each microphone packet (16-bit LE mono, 16 kHz)."""
@@ -202,16 +233,36 @@ class Listener:
         seconds = min(max(float(seconds), MIN_LISTEN_S), MAX_LISTEN_S)
         t0 = time.perf_counter()
         start = self._total
+        prompt = self._update_prompt()
+        base = 0                                    # samples of the window already used (echo dropped)
+        echo_checked = False
         tr = await asyncio.to_thread(VadTracker)
         audio = np.zeros(0, dtype=np.float32)
         while True:
             audio = self.since(start)
-            while (tr.n + 1) * CHUNK <= len(audio):
-                tr.push(audio[tr.n * CHUNK:(tr.n + 1) * CHUNK])
-            if tr.speech_ended or time.perf_counter() - t0 >= seconds:
+            while base + (tr.n + 1) * CHUNK <= len(audio):
+                i = base + tr.n * CHUNK
+                tr.push(audio[i:i + CHUNK])
+            timed_out = time.perf_counter() - t0 >= seconds
+            if tr.speech_ended or timed_out:
+                first_start_s = (base + (tr.first_voiced or 0) * CHUNK) / SR
+                if tr.speech and not echo_checked and prompt and first_start_s < ECHO_WINDOW_S:
+                    echo_checked = True
+                    seg = audio[base: base + tr.n * CHUNK]
+                    s, e = tr.segment()
+                    text, lp = await asyncio.to_thread(transcribe, seg[s:e])
+                    if is_echo(text, prompt):
+                        self.echoes_dropped += 1
+                        base += tr.n * CHUNK
+                        tr = await asyncio.to_thread(VadTracker)
+                        if not timed_out:
+                            continue
+                        return Heard(False, "", "no_response", {}, round(time.perf_counter() - t0, 3))
+                    cls, probs = decide(text, lp)
+                    return Heard(True, text, cls, probs, round(time.perf_counter() - t0, 3))
                 break
             await asyncio.sleep(0.05)
-        return await asyncio.to_thread(heard_from_speech, audio[: tr.n * CHUNK], tr, t0)
+        return await asyncio.to_thread(heard_from_speech, audio[base: base + tr.n * CHUNK], tr, t0)
 
 
 def main(argv=None):
