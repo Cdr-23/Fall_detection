@@ -248,6 +248,8 @@ async def _replay(path: Path, speed: float, crop_right: bool):
             if crop_right:
                 img = img[:, img.shape[1] // 2:]
             t = (i - 1) / fps
+            if img.shape[1] > 640:                   # same size as the phone app sends
+                img = cv2.resize(img, (640, round(img.shape[0] * 640 / img.shape[1])))
             await A.feed(t, encode_jpeg(img, 80), img)
             delay = t / speed - (time.time() - t_start)
             if delay > 0:

@@ -1,0 +1,2 @@
+alert,t_alert_video,outcome,reason,alert_to_call_s,file,kind,answer,fall_to_alert_s,fall_to_call_s
+True,3.467,emergency_called,guardrail rule5_image_fall_high,15.8,fall-02.mov,fall,I can't get up,1.2,17.0
