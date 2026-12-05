@@ -9,11 +9,15 @@
    Invalid JSON: one retry with the error; twice in a row -> guardrail. At most 8 turns and 90 s.
 3. Calling: the summary is built by code (guardrails.build_summary), never by the LLM.
 Any exception here is caught by incident.run, which escalates (same as project 1).
+Option VOICE_CLOSE=1 (.env, decided on 4/12 for the demo, off by default): a clear spoken "ok" to
+the first question closes the alert at once, without waiting for the image (which calls every lying
+person a fall), and the family contact is told. Weaker than rule 1: a real fall whose answer is
+misheard or misclassified as "ok" is closed (2/51 needs_help answers were classified ok in 7.2).
 """
 import asyncio
 import time
 
-from .. import bus
+from .. import bus, config
 from ..contracts import AgentStep, CandidateAlert, Outcome, to_payload
 from . import guardrails, memory
 from .guardrails import Health
@@ -28,6 +32,7 @@ CALLING = "I am calling for help now. Stay where you are."
 HELP_COMING = "Help is on the way."
 CLOSING = "Thank you. I will not call for help. Take care."
 TURN_TIMEOUT_S = 20.0
+VOICE_CLOSE = config.env("VOICE_CLOSE", "0") == "1"
 NOTE_WORDS = 15
 NOTE_REQUEST = ("\nThe alert is now CLOSED as a false alarm. Use write_note to save one short note (at most "
                 f"{NOTE_WORDS} words) for the operator about what the person was doing, to help with future alerts.")
@@ -117,15 +122,36 @@ class Incident:
         reason = f"guardrail {why}" if forced else "agent called the emergency line"
         return Outcome("emergency_called", reason, time.time(), forced)
 
-    async def close(self, reason: str) -> Outcome:
+    async def close(self, reason: str, basis: str = "both proofs (image not_fall + spoken ok)") -> Outcome:
         try:
             await asyncio.wait_for(self.io.speak(CLOSING), 30)
         except Exception:
             pass
         if self.note_after_close and self.store is not None:
             _background(self._note_after_close())          # after the outcome: never delays the decision
-        return Outcome("closed_false_alarm", f"both proofs (image not_fall + spoken ok): {reason}"[:200],
-                       time.time(), False)
+        return Outcome("closed_false_alarm", f"{basis}: {reason}"[:200], time.time(), False)
+
+    async def voice_close(self) -> Outcome | None:
+        """VOICE_CLOSE=1: one clear spoken 'ok' to the first question closes the alert; family told."""
+        h = self.state.heard[-1] if self.state.heard else None
+        if not (VOICE_CLOSE and h is not None and h.speech and h.cls == "ok" and not self.state.called):
+            return None
+        self.guardrail("rule1_voice_close", "accepted: clear spoken ok to the first question (VOICE_CLOSE=1)")
+        t = self.tools.pending_look
+        if t is not None and not t.done():
+            t.cancel()                                     # the image would only say 'fall' again
+        profile = self.state.profile or {}
+        contacts = profile.get("contacts", [])
+        if contacts:
+            who = profile.get("name", "The resident")
+            text = (f"DEMO - {who} may have fallen at home and answered \"{h.transcript}\". "
+                    "The alert was closed without calling for help. Please check on her.")
+            try:
+                r = await asyncio.wait_for(self.io.notify_contact(contacts[0]["name"], text), 10)
+            except Exception as e:
+                r = {"error": type(e).__name__}
+            self.step("Closed on her answer: tell the family.", "notify_contact", {"name": contacts[0]["name"]}, r)
+        return await self.close(f"answered {h.transcript!r}", basis="spoken ok to the first question (VOICE_CLOSE)")
 
     async def _note_after_close(self) -> None:
         """One more LLM turn, after a closed false alarm, to propose a memory note (pending until the
@@ -172,6 +198,9 @@ class Incident:
                   {"profile": short_profile(p, brief=True)} if "error" not in p else p)
         if n.get("notes"):
             self.show("Approved notes read at the alert.", "recall_notes", {}, n)
+        closed = await self.voice_close()
+        if closed is not None:
+            return closed
 
         # 2. LLM turns under the guardrails
         error = None
