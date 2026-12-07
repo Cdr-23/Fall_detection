@@ -17,7 +17,13 @@ browser could not do (Safari only allows the camera on HTTPS).
 
 ## Use
 
-1. Mac: `cd project2 && ../.venv/bin/python -m fallagent --app` prints `FallCam app: server address <ip>:8765`.
+1. Mac: `cd project2 && ../.venv/bin/python -m fallagent --app` prints
+   `FallCam app: type  <Mac-name>.local:8765`.
 2. iPhone (on the same network, e.g. its own Personal Hotspot with the Mac connected): open FallCam,
-   type that address, press Start, allow camera, microphone and local network.
+   type that **name** (not a 192.0.0.x address), press Start, allow camera, microphone and local network.
+
+An iPhone Personal Hotspot can be IPv6-only (seen on 7 Dec 2026): each device then gets a 192.0.0.x
+IPv4 address that is private to it, so another device cannot be reached by IPv4. The Mac's Bonjour
+name (`scutil --get LocalHostName` + `.local`) resolves to its IPv6 address and works; the server
+listens on IPv6 and IPv4.
 3. Mac: console at `http://localhost:8765/console`.
