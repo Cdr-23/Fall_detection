@@ -37,6 +37,30 @@ def fixed_sentences() -> list[str]:
     return list(dict.fromkeys(out))
 
 
+def loud(wav: bytes, peak: float = 0.98) -> bytes:
+    """Normalise a 16-bit PCM WAV to `peak` of full scale: the phone's speaker must be heard
+    across a classroom."""
+    import io
+    import wave
+    try:
+        with wave.open(io.BytesIO(wav)) as w:
+            params, frames = w.getparams(), w.readframes(w.getnframes())
+        if params.sampwidth != 2:
+            return wav
+        a = np.frombuffer(frames, np.int16).astype(np.float32)
+        m = float(np.abs(a).max()) if len(a) else 0.0
+        if m < 1:
+            return wav
+        a = np.clip(a * (peak * 32767 / m), -32768, 32767).astype(np.int16)
+        out = io.BytesIO()
+        with wave.open(out, "wb") as w:
+            w.setparams(params)
+            w.writeframes(a.tobytes())
+        return out.getvalue()
+    except Exception:
+        return wav
+
+
 def synth(text: str) -> bytes:
     if text in _WAV_CACHE:
         return _WAV_CACHE[text]
@@ -45,6 +69,7 @@ def synth(text: str) -> bytes:
         wav = tts(text) if tts else say_wav(text)
     except Exception:
         wav = say_wav(text)
+    wav = loud(wav)
     if len(_WAV_CACHE) < 64:
         _WAV_CACHE[text] = wav
     return wav

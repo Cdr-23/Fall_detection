@@ -13,6 +13,8 @@ final class Streamer: NSObject, ObservableObject, AVCaptureVideoDataOutputSample
     @Published var status = "Not started"
     @Published var statusColor = Color.gray
     @Published var running = false
+    /// Digital microphone gain (the .default audio mode has no automatic gain control).
+    var micGain: Float = 4.0
 
     let session = AVCaptureSession()
     private let videoQueue = DispatchQueue(label: "video")
@@ -170,8 +172,12 @@ final class Streamer: NSObject, ObservableObject, AVCaptureVideoDataOutputSample
 
     private func configureAudio() {
         let s = AVAudioSession.sharedInstance()
-        try? s.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker, .allowBluetoothHFP])
+        // .default mode (not .voiceChat, which lowers the volume and can route to the earpiece);
+        // the microphone is muted while the phone speaks, so there is no echo to cancel.
+        try? s.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothA2DP])
         try? s.setActive(true)
+        try? s.overrideOutputAudioPort(.speaker)
+        if s.isInputGainSettable { try? s.setInputGain(1.0) }       // hardware gain at maximum
         let input = engine.inputNode
         let inFormat = input.outputFormat(forBus: 0)
         converter = AVAudioConverter(from: inFormat, to: pcmFormat)
@@ -196,6 +202,13 @@ final class Streamer: NSObject, ObservableObject, AVCaptureVideoDataOutputSample
             return buffer
         }
         guard error == nil, out.frameLength > 0, let ch = out.int16ChannelData else { return }
+        let n = Int(out.frameLength)
+        if micGain != 1 {
+            for i in 0..<n {
+                let v = Float(ch[0][i]) * micGain
+                ch[0][i] = Int16(max(-32768, min(32767, v)))
+            }
+        }
         var msg = Data([2])
         msg.append(UnsafeBufferPointer(start: ch[0], count: Int(out.frameLength)))
         send(msg)
@@ -205,6 +218,7 @@ final class Streamer: NSObject, ObservableObject, AVCaptureVideoDataOutputSample
         DispatchQueue.main.async {
             do {
                 self.playing = true
+                try? AVAudioSession.sharedInstance().overrideOutputAudioPort(.speaker)
                 let p = try AVAudioPlayer(data: wav)
                 p.delegate = self
                 p.volume = 1.0
